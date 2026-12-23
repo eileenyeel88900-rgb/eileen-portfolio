@@ -298,7 +298,7 @@
       <button class="work" style="--a:45deg;--x:430px;--y:255px;--r:-12deg;background-image:url('assets/brand-covers-2026/粤点鲜小红书-04.jpg');background-size:cover;background-position:center" aria-label="粤点鲜 identity"></button>
       <button class="work" style="--a:90deg;--x:0px;--y:330px;--r:4deg;background-image:url('assets/brand-covers-2026/KEZIBAKE小红书-07.jpg');background-size:cover;background-position:center" aria-label="KEZIBAKE identity"></button>
       <button class="work" style="--a:180deg;--x:-620px;--y:0px;--r:-8deg;background-image:url('assets/brand-covers-2026/点集小红书-09.jpg');background-size:cover;background-position:center" aria-label="DIANJI identity"></button>
-       <button class="work" style="--a:135deg;--x:-430px;--y:255px;--r:10deg;background-image:url('assets/brand-covers-2026/BAOMIAN RAMEN封面.png');background-size:cover;background-position:center" aria-label="BAOMIAN RAMEN identity"></button>
+       <button class="work" style="--a:135deg;--x:-430px;--y:255px;--r:10deg;background-image:url('assets/brand-covers-2026/BAOMIAN RAMEN封面.jpg');background-size:cover;background-position:center" aria-label="BAOMIAN RAMEN identity"></button>
       <div class="caption"><b>精选作品展示</b><br>移动鼠标，展开品牌视觉与项目封面</div><div class="bottom">06 / 06 WORKS</div>
     </section>
     <section class="catalogue" id="catalogue">
@@ -339,7 +339,7 @@
        {image:'assets/brand-covers-2026/粤点鲜小红书-04.jpg',title:'粤点鲜<br>DIM SUM',caption:'粤点鲜 / YUEDIANXIAN',copy:'A warm dim-sum identity grounded in craft.',client:'粤点鲜 / YUEDIANXIAN'},
        {image:'assets/brand-covers-2026/KEZIBAKE小红书-07.jpg',title:'KEZI<br>BAKE',caption:'KEZIBAKE',copy:'A playful bakery identity with a mischievous character.',client:'KEZIBAKE'},
        {image:'assets/brand-covers-2026/点集小红书-09.jpg',title:'点集<br>DIANJI',caption:'点集 / DIANJI',copy:'A modern Chinese breakfast brand identity.',client:'点集 / DIANJI'},
-       {image:'assets/brand-covers-2026/BAOMIAN RAMEN封面.png',title:'BAOMIAN<br>RAMEN',caption:'BAOMIAN RAMEN / 鲍面社',copy:'A hot ramen brand world built around character and appetite.',client:'BAOMIAN RAMEN / 鲍面社'}
+       {image:'assets/brand-covers-2026/BAOMIAN RAMEN封面.jpg',title:'BAOMIAN<br>RAMEN',caption:'BAOMIAN RAMEN / 鲍面社',copy:'A hot ramen brand world built around character and appetite.',client:'BAOMIAN RAMEN / 鲍面社'}
      ];
     let heroCaseIndex=0,heroSwitchTimer;
      const showHeroCase=(next)=>{heroCaseIndex=(next+heroCases.length)%heroCases.length;const item=heroCases[heroCaseIndex];clearTimeout(heroSwitchTimer);hero.classList.add('case-switch');heroSwitchTimer=setTimeout(()=>{heroMedia.style.backgroundImage='url("'+item.image+'")';heroTitle.innerHTML=item.title;heroCaption.innerHTML='<b>'+item.caption+'</b>'+item.copy;heroCount.textContent=String(heroCaseIndex+1).padStart(2,'0')+' / '+String(heroCases.length).padStart(2,'0')+' WORKS';hero.dataset.client=item.client;hero.classList.remove('case-switch')},230)};

@@ -251,6 +251,21 @@
     .category-view .project-tile .tile-image img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;border-radius:10px!important;filter:none!important}
     .category-view .project-tile.retail-card .tile-image{aspect-ratio:auto!important;background:transparent!important}.category-view[data-category="LOGO DESIGN"] .project-tile .tile-image{background:transparent!important}.category-view[data-category="LOGO DESIGN"] .project-tile .tile-image img{transform:none!important}
     @media(max-width:760px){.category-view .project-tile .tile-image{aspect-ratio:auto!important}.category-view .project-tile .tile-image img{height:auto!important}}
+    /* BRANDING follows a Pinterest-like masonry rhythm: native image proportions, tight columns, no stretched grid rows. */
+    .category-view[data-category="BRANDING"] .project-grid{display:block!important;columns:4;column-gap:clamp(12px,1.6vw,24px)!important}
+    .category-view[data-category="BRANDING"] .project-tile{display:inline-flex!important;width:100%!important;grid-column:auto!important;break-inside:avoid!important;vertical-align:top;margin:0 0 clamp(14px,1.8vw,24px)!important;min-height:0!important;border:0!important;background:transparent!important;overflow:visible!important;transform:none!important}
+    .category-view[data-category="BRANDING"] .project-tile .tile-image{width:100%!important;height:auto!important;aspect-ratio:auto!important}
+    .category-view[data-category="BRANDING"] .project-tile .tile-image img{width:100%!important;height:auto!important;display:block!important;object-fit:contain!important;border-radius:10px!important}
+    .category-view[data-category="BRANDING"] .project-tile .tile-meta{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:8px!important;padding:8px 2px 0!important;min-height:0!important}
+    .category-view[data-category="BRANDING"] .project-tile .tile-meta b{font-size:12px!important;line-height:1.05!important}
+    .category-view[data-category="BRANDING"] .project-tile .tile-meta small{font-size:8px!important;white-space:nowrap!important}
+    @media(max-width:760px){
+      .category-view[data-category="BRANDING"] .project-grid{columns:2!important;column-gap:10px!important}
+      .category-view[data-category="BRANDING"] .project-tile{margin-bottom:12px!important}
+      .category-view[data-category="BRANDING"] .project-tile .tile-meta{padding-top:6px!important;gap:4px!important}
+      .category-view[data-category="BRANDING"] .project-tile .tile-meta b{font-size:10px!important}
+      .category-view[data-category="BRANDING"] .project-tile .tile-meta small{font-size:7px!important}
+    }
     /* Mobile reads a poster series by natural left/right swiping; desktop retains the click-through carousel. */
     @media(max-width:760px){
       .project-detail .detail-cover.poster-carousel-cover,.poster-carousel{height:auto!important;min-height:0!important;aspect-ratio:3/5!important;padding:0!important}

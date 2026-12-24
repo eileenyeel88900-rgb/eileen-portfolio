@@ -380,6 +380,70 @@
   .logo-application-preview summary { cursor:pointer;font-size:14px; }
   .logo-application-preview .logo-product-mockup { margin-top:16px; }
 </style>
+<style>
+  .project-view.project-detail .detail-cover:has(> .detail-original) {
+    position:relative!important;top:auto!important;align-self:start!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:auto!important;padding:0!important;overflow:visible!important;
+    border:0!important;border-radius:0!important;background:transparent!important;
+  }
+  .detail-cover:has(> .detail-original)::before,
+  .detail-cover:has(> .detail-original)::after { display:none!important; }
+  .detail-original {
+    display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+    object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;
+  }
+  .project-detail .detail-cover.poster-carousel-cover {
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:auto!important;position:relative!important;top:auto!important;align-self:start!important;
+    padding:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important;
+  }
+  .poster-carousel-cover .poster-carousel {
+    display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;
+    padding:0!important;background:transparent!important;overflow:visible!important;
+  }
+  .poster-carousel-cover .poster-carousel-track {
+    display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;
+    overflow:visible!important;touch-action:pan-y!important;
+  }
+  .poster-carousel-cover .poster-carousel-slide {
+    display:none!important;position:relative!important;inset:auto!important;width:100%!important;
+    height:auto!important;padding:0!important;margin:0!important;opacity:1!important;transform:none!important;
+  }
+  .poster-carousel-cover .poster-carousel-slide.active { display:block!important; }
+  .poster-carousel-cover .poster-carousel-slide img {
+    display:block!important;width:100%!important;height:auto!important;max-width:none!important;
+    max-height:none!important;object-fit:contain!important;margin:0!important;padding:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  .poster-carousel-cover .poster-carousel-ui {
+    display:flex!important;position:relative!important;inset:auto!important;
+    padding:10px 14px!important;background:#f5f3ef!important;color:#222!important;
+  }
+  .poster-carousel-cover .poster-swipe-hint { display:none!important; }
+  .poster-carousel-cover .poster-carousel-dots i { background:#999!important; }
+  .poster-carousel-cover .poster-carousel-dots button.active i { background:#222!important; }
+  .logo-case .detail-gallery { gap:0!important; }
+  .logo-application-section { padding:0!important;background:#f7f6f2!important; }
+  .logo-application-section h3 { margin:0!important;padding:12px 16px!important; }
+  .logo-application-section img, .logo-board img {
+    display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+    object-fit:contain!important;margin:0!important;border:0!important;border-radius:0!important;
+  }
+  .poster-mockup img { object-fit:contain!important; }
+  .project-view.poster-case .poster-mockup.poster-campaign-scene img {
+    background:transparent!important;
+  }
+  .project-view.poster-case .detail-content {
+    background:#171717!important;color:#f5f3ef!important;
+  }
+  .project-view.poster-case .detail-content h2,
+  .project-view.poster-case .detail-content h3,
+  .project-view.poster-case .detail-content b { color:#f5f3ef!important; }
+  .project-view.poster-case .detail-content p,
+  .project-view.poster-case .detail-content small,
+  .project-view.poster-case .detail-lead { color:#c9c7c3!important; }
+</style>
 </head>
 <body>
   <main class="site">
@@ -601,22 +665,40 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       detailGallery.innerHTML='<section class="poster-presentation-note"><div><h3>CAMPAIGN IN CONTEXT</h3><p>完整原作以轮播形式呈现，保留每一张海报的完整构图；每一张海报均配有独立的空间样机展示，以城市橱窗、地铁灯箱与展览墙三种传播媒介呈现，避免以同一种场景重复铺陈。</p></div><span>ORIGINALS + SPATIAL MOCKUPS</span></section>'+pages.map((image,i)=>'<div class="poster-mockup poster-campaign-scene '+['scene-city','scene-metro','scene-exhibition'][i%3]+' scene-index-'+i+'"><img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' poster mockup '+String(i+1)+'"></div>').join('');
       const slides=Array.from(art.querySelectorAll('.poster-carousel-slide')),dots=Array.from(art.querySelectorAll('[data-poster-dot]')),count=art.querySelector('.poster-carousel-count'),track=art.querySelector('.poster-carousel-track');
       const selectPoster=(next)=>{const active=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');if(window.matchMedia('(max-width:760px)').matches)track.scrollTo({left:active*track.clientWidth,behavior:'smooth'});};
-      track.addEventListener('scroll',()=>{if(!window.matchMedia('(max-width:760px)').matches)return;const active=Math.round(track.scrollLeft/track.clientWidth);if(active>=0&&active<slides.length){slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');}},{passive:true});
+      let swipeStart=null;track.addEventListener('touchstart',e=>{swipeStart=e.touches[0].clientX},{passive:true});track.addEventListener('touchend',e=>{if(swipeStart===null)return;const dx=e.changedTouches[0].clientX-swipeStart;swipeStart=null;if(Math.abs(dx)>45){const active=slides.findIndex(x=>x.classList.contains('active'));selectPoster(active+(dx<0?1:-1));}},{passive:true});track.addEventListener('scroll',()=>{if(!window.matchMedia('(max-width:760px)').matches)return;const active=Math.round(track.scrollLeft/track.clientWidth);if(active>=0&&active<slides.length){slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');}},{passive:true});
       dots.forEach(dot=>dot.addEventListener('click',()=>selectPoster(Number(dot.dataset.posterDot))));
       art.querySelector('.poster-carousel-next').addEventListener('click',()=>{const current=slides.findIndex(slide=>slide.classList.contains('active'));selectPoster(current+1)});
     };
-    const showProject=(project)=>{const isLogo=project.services.includes('Logo Design'),isPosterProject=/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){
-      const marks=[...new Set([coverAsset,...pages].filter(x=>typeof x==='string'))];
+    const showProject=(project)=>{const isLogo=project.services.includes('Logo Design'),isPosterProject=/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
+      if(!isPosterProject&&coverAsset){
+        art.style.backgroundImage='none';art.innerHTML='';
+        const image=document.createElement('img');image.className='detail-original';
+        image.src=webAsset(coverAsset);image.alt=project.client+' 原稿';art.append(image);
+      }projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){
+      const allImages=[...new Set([coverAsset,...pages].filter(x=>typeof x==='string'))];
+      const applications=allImages.filter(x=>/application|mockup/i.test(x));
+      const marks=allImages.filter(x=>!applications.includes(x));
       detailGallery.replaceChildren();
       for(const image of marks){
         const board=document.createElement('div');board.className='logo-board';
         const img=document.createElement('img');img.loading='lazy';img.src=webAsset(image);img.alt=project.client+' logo';
         board.append(img);detailGallery.append(board);
       }
-      if(project.mockupImage){
+      if(applications.length){
         const section=document.createElement('section');section.className='logo-application-section';
         const heading=document.createElement('h3');heading.textContent='应用效果';section.append(heading);
-        const img=document.createElement('img');img.loading='lazy';img.src=webAsset(project.mockupImage);img.alt=project.client+' 应用效果';
+        for(const source of applications){
+          const img=document.createElement('img');img.loading='lazy';img.src=webAsset(source);img.alt=project.client+' 应用效果';section.append(img);
+        }
+        detailGallery.append(section);
+      }
+      const generated=/^assets\/eileen-logo-explorations\/page-\d+\.jpg$/.test(coverAsset||'')
+        ?coverAsset.replace('eileen-logo-explorations','logo-application-previews')
+        :coverAsset==='assets/laoshadao-signage/laoshadao-logo.png'?'assets/logo-application-previews/laoshadao.jpg':null;
+      if(project.mockupImage||generated){
+        const section=document.createElement('section');section.className='logo-application-section';
+        const heading=document.createElement('h3');heading.textContent=generated?'应用示意':'应用效果';section.append(heading);
+        const img=document.createElement('img');img.loading='lazy';img.src=webAsset(project.mockupImage||generated);img.alt=project.client+' 应用效果';
         section.append(img);detailGallery.append(section);
       }else if(project.mockupScene&&marks.length){
         const details=document.createElement('details');details.className='logo-application-preview';

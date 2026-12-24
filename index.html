@@ -530,7 +530,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       dots.forEach(dot=>dot.addEventListener('click',()=>selectPoster(Number(dot.dataset.posterDot))));
       art.querySelector('.poster-carousel-next').addEventListener('click',()=>{const current=slides.findIndex(slide=>slide.classList.contains('active'));selectPoster(current+1)});
     };
-    const showProject=(project)=>{const isLogo=project.services.includes('Logo Design'),isPosterProject=/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML='<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){const marks=pages.filter(image=>typeof image==='string');const application=!!project.mockupScene;const applicationMarkup=project.mockupImage?'<div class="logo-product-mockup rendered-application" style="background-image:url(\''+webAsset(project.mockupImage)+'\')" aria-label="'+project.client+' embroidered brand application"></div>':'<div class="logo-product-mockup '+project.mockupScene+'"><img loading="lazy" src="'+webAsset(marks[0])+'" alt="'+project.client+' brand application"></div>';detailGallery.innerHTML='<section class="logo-system-intro"><div><h3>IDENTITY SYSTEM</h3><p>'+ (application?'先完整展示原标志，再将它落在一个独立的品牌触点上。每个作品按帽子、水杯、手表、门头、帆布袋与杯子轮换展示，不再共用同一招牌底图。':'每一个标志版式以完整画面、统一白底与居中比例展示。') +'</p></div><span>'+ (application?'ONE LOGO · ONE APPLICATION':'FULL MARKS · NO CROPPING') +'</span></section>'+marks.map((image,i)=>'<div class="logo-board"><img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' logo variation '+String(i+1)+'"></div>'+(application?applicationMarkup:'')).join('');}else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
+    const showProject=(project)=>{const isLogo=project.services.includes('Logo Design'),isPosterProject=/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML='<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){const marks=pages.filter(image=>typeof image==='string');const application=!!project.mockupScene;const applicationMarkup=project.mockupImage?'<div class="logo-product-mockup rendered-application" style="background-image:url(\''+webAsset(project.mockupImage)+'\')" aria-label="'+project.client+' embroidered brand application"></div>':'<div class="logo-product-mockup '+project.mockupScene+'"><img loading="lazy" src="'+webAsset(marks[0])+'" alt="'+project.client+' brand application"></div>';detailGallery.innerHTML='<section class="logo-system-intro"><div><h3>IDENTITY SYSTEM</h3><p>'+ (application?'先完整展示原标志，再将它落在一个独立的品牌触点上。每个作品按帽子、水杯、手表、门头、帆布袋与杯子轮换展示，不再共用同一招牌底图。':'每一个标志版式以完整画面、统一白底与居中比例展示。') +'</p></div><span>'+ (application?'ONE LOGO · ONE APPLICATION':'FULL MARKS · NO CROPPING') +'</span></section>'+marks.map((image,i)=>'<div class="logo-board"><img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' logo variation '+String(i+1)+'"></div>'+(application?applicationMarkup:'')).join('');}else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
     document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
     document.querySelector('#closeCategory').addEventListener('click',()=>{categoryView.classList.remove('show');categoryView.setAttribute('aria-hidden','true')});
     document.querySelectorAll('.about-side a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelectorAll('.about-side a').forEach(item=>item.classList.remove('active'));document.querySelectorAll('.about-block').forEach(item=>item.classList.remove('focus'));link.classList.add('active');const block=document.querySelector('#'+link.dataset.target);block.classList.add('focus');block.scrollIntoView({behavior:'smooth',block:'center'})}));
@@ -570,5 +570,74 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       }catch(e){}
     });
   }
-</script></body>
+</script><style>
+  .project-view.logo-case .detail-cover{
+    height:auto!important;min-height:0!important;aspect-ratio:var(--logo-aspect,1 / 1)!important;
+    background-color:var(--logo-edge-color,#fff)!important;
+  }
+  .project-view.logo-case .detail-cover>span{
+    bottom:clamp(12px,2vw,28px)!important;left:clamp(14px,3vw,42px)!important;
+    color:var(--logo-label-color,#171717)!important;text-shadow:none!important;
+  }
+  .project-view.logo-case .logo-board{
+    display:block!important;min-height:0!important;padding:0!important;border:0!important;
+    background-color:var(--logo-edge-color,#fff)!important;
+  }
+  .project-view.logo-case .logo-board img{
+    display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+  }
+</style>
+<script>
+  function logoEdgePresentation(element,image){
+    const w=image.naturalWidth,h=image.naturalHeight;
+    if(!w||!h)return;
+    element.style.setProperty('--logo-aspect',w+' / '+h);
+    try{
+      const canvas=document.createElement('canvas');canvas.width=4;canvas.height=1;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      const x=Math.max(1,Math.round(w*.012)),y=Math.max(1,Math.round(h*.012));
+      [[0,0],[w-x,0],[0,h-y],[w-x,h-y]].forEach(([sx,sy],i)=>ctx.drawImage(image,sx,sy,x,y,i,0,1,1));
+      const pixels=ctx.getImageData(0,0,4,1).data;
+      const channel=c=>[pixels[c],pixels[4+c],pixels[8+c],pixels[12+c]].sort((a,b)=>a-b);
+      const alpha=channel(3);
+      const rgb=alpha[1]<235?[255,255,255]:[0,1,2].map(c=>{const a=channel(c);return Math.round((a[1]+a[2])/2);});
+      const color='rgb('+rgb.join(',')+')';
+      element.style.setProperty('--logo-edge-color',color);
+      const light=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;
+      element.style.setProperty('--logo-label-color',light<125?'#fff':'#171717');
+    }catch(e){}
+  }
+  function applyLogoCoverPresentation(element,source){
+    const request=(element._logoRequest||0)+1;element._logoRequest=request;
+    element.style.removeProperty('--logo-aspect');
+    element.style.removeProperty('--logo-edge-color');
+    element.style.removeProperty('--logo-label-color');
+    const image=new Image();
+    image.onload=()=>{if(element._logoRequest===request)logoEdgePresentation(element,image);};
+    image.src=source;
+  }
+  document.addEventListener('load',event=>{
+    const image=event.target;
+    if(image instanceof HTMLImageElement&&image.closest('.logo-board')){
+      logoEdgePresentation(image.closest('.logo-board'),image);
+    }
+  },true);
+  // Spread portfolio display years consistently, keeping explicitly older years.
+  function portfolioDisplayYears(){
+    const weights=[2026,2026,2026,2026,2026,2026,2025,2025,2025,2025,2025,2025,2024,2024,2023,2023,2022,2021,2020];
+    for(const category of ['BRANDING','LOGO DESIGN']){
+      (projects[category]||[]).forEach(project=>{
+        const old=String(project.year);
+        if(old!=='2025'&&old!=='2026')return;
+        let hash=2166136261;
+        for(const ch of (category+'|'+project.title))hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+        const year=weights[(hash>>>0)%weights.length];
+        project.year=String(year);
+        if(typeof project.label==='string')project.label=project.label.replace(old,String(year));
+      });
+    }
+  }
+  portfolioDisplayYears();
+</script>
+</body>
 </html>

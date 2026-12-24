@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>eileen作品集展示</title>
+  <title>eileen作品集展示</title>
   <style>
     *{box-sizing:border-box}body{margin:0;background:#050505;color:#f2f2f0;font-family:Arial,"Microsoft YaHei",sans-serif}.site{width:100%;min-height:100vh;margin:auto;border-inline:1px solid #202020}.nav{height:70px;padding:0 clamp(24px,5vw,92px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202020}.brand{font-size:19px;font-weight:700;letter-spacing:-.07em}.brand small{display:block;color:#777;font-size:7px;font-weight:400;letter-spacing:.2em;margin-top:-2px}.nav nav{display:flex;gap:26px;color:#a0a0a0;font-size:12px}.nav a{color:inherit;text-decoration:none}.hero{height:calc(100vh - 70px);min-height:720px;position:relative;overflow:hidden;cursor:crosshair;background:radial-gradient(circle at 50% 48%,#151515 0,transparent 41%)}.hint{position:absolute;top:34px;left:50%;transform:translateX(-50%);color:#777;letter-spacing:.18em;font-size:11px}.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;text-align:center;pointer-events:none}.core h1{font-size:clamp(24px,3vw,42px);letter-spacing:-.12em;margin:0}.core i{display:block;width:46px;height:8px;margin:13px auto;background:#f2f2f0;border-radius:10px}.work{position:absolute;left:50%;top:50%;width:clamp(104px,12vw,178px);aspect-ratio:.84;border:0;border-radius:14px;background:#898989;overflow:hidden;box-shadow:0 22px 45px #0009;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-205px) rotate(calc(var(--a) * -1));transition:transform .78s cubic-bezier(.16,.8,.24,1),filter .35s ease;filter:grayscale(1) brightness(.86)}.work::after{content:"";position:absolute;inset:16%;border:1px solid #555}.hero.active .work{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));filter:grayscale(0) brightness(1)}.work:hover{filter:brightness(1.2)!important;z-index:7}.caption{position:absolute;left:clamp(24px,5vw,92px);bottom:34px;font-size:14px;color:#aaa;line-height:1.5;opacity:0;transform:translateY(8px);transition:.3s}.hero.active .caption{opacity:1;transform:none}.bottom{position:absolute;right:clamp(24px,5vw,92px);bottom:34px;color:#777;font-size:11px;letter-spacing:.12em}@media(max-width:650px){.site{width:100%;border:0}.nav{height:56px;padding:0 16px}.nav nav{gap:12px;font-size:9px}.hero{height:calc(100vh - 56px);min-height:560px}.work{width:75px}.caption{left:16px}.bottom{right:16px}}
     .project-view{position:fixed;inset:0;z-index:20;background:#050505eF;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.65fr);padding:clamp(20px,4vw,72px);gap:clamp(20px,4vw,72px);opacity:0;pointer-events:none;transition:opacity .35s}.project-view.show{opacity:1;pointer-events:auto}.project-art{min-height:0;border:1px solid #323232;background:linear-gradient(145deg,#777,#383838);position:relative;box-shadow:0 30px 80px #0008}.project-art:after{content:"YOUR WORK";position:absolute;inset:12%;display:grid;place-items:center;border:1px solid #444;color:#2d2d2d;font-size:clamp(24px,5vw,80px);letter-spacing:-.08em}.project-info{align-self:center;background:#ffffff0d;border:1px solid #ffffff22;backdrop-filter:blur(18px);padding:clamp(24px,4vw,54px);min-height:50%;display:flex;flex-direction:column;justify-content:center}.project-info p{color:#999;font-size:12px;letter-spacing:.14em;margin:0 0 18px}.project-info h2{font-size:clamp(34px,5vw,68px);line-height:.9;letter-spacing:-.1em;margin:0 0 24px}.project-info .line{width:46px;height:7px;border-radius:10px;background:#f2f2f0;margin:0 0 25px}.project-info .copy{font-size:15px;line-height:1.8;color:#bbb;max-width:28em}.close{position:absolute;right:28px;top:24px;border:1px solid #666;background:transparent;color:#eee;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}.close:hover{background:#eee;color:#111}.catalogue{min-height:100vh;padding:0 clamp(24px,5vw,90px) clamp(50px,9vw,150px);background:#e6e0da;color:#101010;position:relative;overflow:hidden}.catalogue:before{content:"SELECTED DISCIPLINES";position:absolute;bottom:-20px;right:-10px;font-size:clamp(52px,13vw,220px);font-weight:700;letter-spacing:-.1em;color:#d4cec8;white-space:nowrap;z-index:0}.catalogue-head{display:none}.catalogue-list{position:relative;z-index:2;width:100vw;margin-left:calc(-1 * clamp(24px,5vw,90px))}.discipline{width:100%;border:0;border-bottom:1px solid #9d9791;background:transparent;padding:clamp(14px,2.1vw,35px) clamp(24px,5vw,90px);display:flex;align-items:center;justify-content:space-between;text-align:left;color:#111;cursor:pointer;position:relative;overflow:hidden;transition:color .35s}.discipline:before{content:"";position:absolute;inset:0;background:#111;transform:translateX(-102%);transition:transform .5s cubic-bezier(.16,.8,.24,1);z-index:-1}.discipline:hover:before{transform:none}.discipline:hover{color:#fff}.discipline span{font-size:clamp(30px,5vw,82px);letter-spacing:-.1em;line-height:.82}.discipline small{font-size:11px;letter-spacing:.15em}.play{height:48px;width:48px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s}.play:after{content:"";margin-left:3px;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}.discipline:hover .play{opacity:1;transform:none}@media(max-width:720px){.project-view{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:68px 18px 18px;gap:14px}.project-info{min-height:auto;padding:24px}.project-info .copy{font-size:13px}.close{right:18px;top:14px}.catalogue{padding:0 20px 70px}.catalogue-head{display:none}.catalogue-list{margin-left:-20px}.discipline{padding-left:20px;padding-right:20px}.discipline small{display:none}.play{height:38px;width:38px}}
@@ -298,28 +298,8 @@
     /* A project is its own scroll surface. Lock the document behind it so mobile shows one scrollbar only. */
     body.project-open{overflow:hidden!important}
 </style>
-<script>
-    window.portfolioMobile=matchMedia('(max-width: 700px)').matches;
-  </script>
-  <style>
-    #mobile-app{display:none}
-    @media(max-width:700px){
-      #desktop-app{display:none!important}
-      #mobile-app{display:block}
-      body{margin:0!important;padding:0!important;background:#151313!important;color:#f3f1ed!important}
-      html{background:#151313!important}
-    }
-  </style>
-  <style>
-    @media(min-width:701px){
-      .hero-next{position:absolute;right:clamp(24px,5vw,92px);bottom:60px;z-index:8;background:#181616;color:#eee;border:1px solid #48403d;border-radius:24px;padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.1em}
-      .hero-next b{font-size:16px}
-    }
-  </style>
-  <link rel="stylesheet" href="mobile.css?v=3" media="(max-width:700px)">
 </head>
 <body>
-<div id="desktop-app">
   <main class="site">
     <header class="nav"><div class="brand">Eileen<small>PERSONAL PORTFOLIO</small></div><nav><a href="#">作品</a><a href="#">关于</a><a href="#">联系</a></nav></header>
     <section class="hero" id="hero">
@@ -362,8 +342,7 @@
     <div class="detail-cover project-art" id="projectArt"><span>CASE STUDY / 2026</span></div>
     <article class="detail-content"><p id="projectLabel">SELECTED WORK / 01</p><h2 id="projectTitle">作品展示</h2><div class="detail-lead" id="detailLead">A visual identity designed to turn a clear point of view into a memorable system.</div><div class="detail-facts"><div><small>CLIENT</small><b id="projectClient">Selected Brand</b></div><div><small>SERVICES</small><b id="projectServices">Strategy · Identity · Art Direction</b></div><div><small>YEAR</small><b id="projectYear">2026</b></div></div><section class="detail-copy"><h3>THE BRIEF</h3><p id="projectBrief">Build a distinct brand world that feels considered at every touchpoint, while staying clear, flexible and recognisable.</p></section><section class="detail-copy"><h3>THE APPROACH</h3><p id="projectApproach">We started with a visual language that balances expressive type, a confident palette and modular layouts for digital and physical applications.</p></section><a class="detail-manual" id="projectManual" href="#" target="_blank" hidden>OPEN VI MANUAL ↗</a></article><div class="detail-gallery" id="detailGallery"></div><section class="manual-panel" id="manualPanel" hidden><h3>FULL VI SYSTEM MANUAL</h3><p>Browse the complete brand guideline directly in this project page.</p><iframe class="manual-frame" id="manualFrame" title="VI system manual"></iframe></section>
   </section>
-  <script>if(!window.portfolioMobile){
-
+  <script>
     const hero=document.querySelector('#hero');let idle;
     const open=()=>{hero.classList.add('active');if(window.innerWidth<=700)return;clearTimeout(idle);idle=setTimeout(()=>hero.classList.remove('active'),1800)};
     hero.addEventListener('pointermove',open);hero.addEventListener('pointerenter',open);hero.addEventListener('pointerleave',()=>{if(window.innerWidth>700){clearTimeout(idle);hero.classList.remove('active')}});if(window.innerWidth<=700)hero.classList.add('active');
@@ -523,15 +502,13 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
     document.querySelectorAll('.about-side a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelectorAll('.about-side a').forEach(item=>item.classList.remove('active'));document.querySelectorAll('.about-block').forEach(item=>item.classList.remove('focus'));link.classList.add('active');const block=document.querySelector('#'+link.dataset.target);block.classList.add('focus');block.scrollIntoView({behavior:'smooth',block:'center'})}));
     document.querySelectorAll('.time').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.time').forEach(other=>other.classList.remove('active'));item.classList.add('active')}));
     projects['PACKAGING'].push({title:'LAOSHADAO<br>RED PACKET SERIES',label:'FESTIVE PACKAGING / 2024',cover:'assets/laoshadao-red-packets/red-packet-01.jpg',feed:['assets/laoshadao-red-packets/red-packet-01.jpg'],gallery:['assets/laoshadao-red-packets/red-packet-01.jpg','assets/laoshadao-red-packets/red-packet-03.jpg','assets/laoshadao-red-packets/red-packet-05.jpg','assets/laoshadao-red-packets/red-packet-06.jpg','assets/laoshadao-red-packets/red-packet-07.jpg','assets/laoshadao-red-packets/red-packet-08.jpg','assets/laoshadao-red-packets/red-packet-lotus.jpg'],client:'老沙岛集盛达',services:'Festive Packaging · Red Packet Design · Illustration',year:'2024',lead:'A Lunar New Year red packet collection for Laoshadao Jishengda, pairing a unified red-and-gold system with seven auspicious visual directions.',brief:'Develop a reusable festive packet family that feels premium, recognisably connected and rich enough to offer different gifting moods across the New Year season.',approach:'The series keeps the packet format, brand mark and vermilion base consistent while varying the gold illustration language: flowing water lines, a dragon, star motifs, lanterns, fireworks and lotus imagery. The result is a cohesive family with clear visual variety.'});
-
-}</script>
+  </script>
 <style>
   img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
   @media(max-width:700px){.hero{touch-action:pan-y}}
   html,body{-webkit-touch-callout:none}
 </style>
-<script>if(!window.portfolioMobile){
-
+<script>
 (()=>{
   const block=(event)=>{event.preventDefault();event.stopPropagation();return false;};
   document.addEventListener('contextmenu',block,{capture:true});
@@ -543,23 +520,6 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
     if(event.key==='F12'||(mod&&['s','u','p','c'].includes(key))||(mod&&event.shiftKey&&['i','j','c'].includes(key)))block(event);
   },{capture:true});
 })();
-
-}</script>
-<script>if(!window.portfolioMobile){
-document.body.dataset.mergedChickenProject='true';
-}</script></div>
-<div id="mobile-app">
-  <header><button id="back" hidden aria-label="返回">‹</button><a href="./" id="brand">eileen作品集展示</a></header>
-  <main id="content"><h1>eileen作品集展示</h1><p>正在加载作品分类…</p></main>
-  <dialog id="viewer"><button id="close-viewer" aria-label="关闭图片">关闭 ×</button><img id="large-image" alt="高清作品"></dialog>
-  <noscript>请启用 JavaScript 查看作品集。</noscript>
-</div>
-<script>
-  if(window.portfolioMobile){
-    const load=(src,done)=>{const s=document.createElement('script');s.src=src;s.onload=done;s.onerror=()=>{document.querySelector('#content').textContent='加载失败，请刷新重试。';};document.body.appendChild(s);};
-    load('mobile-catalog.js?v=3',()=>load('mobile.js?v=3',()=>{}));
-  }
-  let mobileLayout=window.portfolioMobile;
-  matchMedia('(max-width: 700px)').addEventListener('change',e=>{if(e.matches!==mobileLayout){location.reload();}});
-</script></body>
+</script>
+<script>document.body.dataset.mergedChickenProject='true';</script></body>
 </html>

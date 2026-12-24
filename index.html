@@ -365,6 +365,21 @@
   .project-view.logo-case .logo-system-intro { display:none!important; }
   #projectManual[hidden], #manualPanel[hidden] { display:none!important; }
 </style>
+<style>
+  html:has(.category-view.show), body:has(.category-view.show),
+  html:has(.project-view.show), body:has(.project-view.show) {
+    overflow:hidden!important;
+  }
+  .category-view, .project-view.project-detail { overscroll-behavior:contain; }
+  .project-open .category-view { overflow:hidden!important; }
+  .logo-application-section, .logo-application-preview {
+    background:#f7f6f2;color:#252525;padding:20px;
+  }
+  .logo-application-section h3 { font-size:14px;margin:0 0 12px; }
+  .logo-application-section img { display:block;width:100%;height:auto; }
+  .logo-application-preview summary { cursor:pointer;font-size:14px; }
+  .logo-application-preview .logo-product-mockup { margin-top:16px; }
+</style>
 </head>
 <body>
   <main class="site">
@@ -591,8 +606,25 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       art.querySelector('.poster-carousel-next').addEventListener('click',()=>{const current=slides.findIndex(slide=>slide.classList.contains('active'));selectPoster(current+1)});
     };
     const showProject=(project)=>{const isLogo=project.services.includes('Logo Design'),isPosterProject=/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){
-      const marks=[...new Set([coverAsset,...pages].filter(image=>typeof image==='string'&&!/mockup|application/i.test(image)))];
-      detailGallery.innerHTML=marks.map((image,i)=>'<div class="logo-board"><img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' logo '+String(i+1)+'"></div>').join('');
+      const marks=[...new Set([coverAsset,...pages].filter(x=>typeof x==='string'))];
+      detailGallery.replaceChildren();
+      for(const image of marks){
+        const board=document.createElement('div');board.className='logo-board';
+        const img=document.createElement('img');img.loading='lazy';img.src=webAsset(image);img.alt=project.client+' logo';
+        board.append(img);detailGallery.append(board);
+      }
+      if(project.mockupImage){
+        const section=document.createElement('section');section.className='logo-application-section';
+        const heading=document.createElement('h3');heading.textContent='应用效果';section.append(heading);
+        const img=document.createElement('img');img.loading='lazy';img.src=webAsset(project.mockupImage);img.alt=project.client+' 应用效果';
+        section.append(img);detailGallery.append(section);
+      }else if(project.mockupScene&&marks.length){
+        const details=document.createElement('details');details.className='logo-application-preview';
+        const summary=document.createElement('summary');summary.textContent='查看应用示意';details.append(summary);
+        const scene=document.createElement('div');scene.className='logo-product-mockup '+project.mockupScene;
+        const img=document.createElement('img');img.loading='lazy';img.src=webAsset(marks[0]);img.alt=project.client+' 应用示意';
+        scene.append(img);details.append(scene);detailGallery.append(details);
+      }
     }else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
     document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
     document.querySelector('#closeCategory').addEventListener('click',()=>{categoryView.classList.remove('show');categoryView.setAttribute('aria-hidden','true')});

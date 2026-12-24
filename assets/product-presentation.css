@@ -1,0 +1,33 @@
+.product-presentation{margin:0 0 28px;background:#f4f1eb;color:#24211d;padding:clamp(14px,2.8vw,40px)}
+.product-presentation-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.product-presentation-heading h3{margin:0;font-size:clamp(20px,2.4vw,34px);font-weight:600;letter-spacing:.04em}
+.product-presentation-heading span,.product-detail-caption,.product-presentation-palette span{font-size:12px;letter-spacing:.12em}
+.product-presentation-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(8px,1.4vw,20px);align-items:stretch}
+.product-presentation-photo{margin:0;min-width:0;background:#e2ded6}
+.product-presentation-photo img{display:block;width:100%;height:auto;object-fit:contain}
+.product-presentation-detail{min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:#fffdf8;padding:clamp(15px,2.4vw,34px)}
+.product-detail-caption{align-self:flex-start;color:#625c53}
+.product-presentation-mark{display:block;width:72%;height:auto;max-height:55%;object-fit:contain;margin:12px 0}
+.product-presentation-palette{display:flex;align-items:center;gap:8px;align-self:flex-start;flex-wrap:wrap}
+.product-presentation-palette span{color:#625c53;margin-right:4px}
+.product-presentation-palette i{display:block;width:20px;height:20px;border:1px solid #0002;border-radius:50%}
+.product-scene-wine .product-presentation-detail{background:#eae0cc}
+.product-scene-pet .product-presentation-detail,.product-scene-tea .product-presentation-detail{background:#e6e9dc}
+.product-scene-tech .product-presentation-detail{background:#e5e7e9}
+.product-scene-apparel .product-presentation-detail{background:#1d2535;color:#fff}
+.product-scene-apparel .product-detail-caption,.product-scene-apparel .product-presentation-palette span{color:#e1e5ef}
+.project-view.logo-case .product-presentation .product-presentation-mark{
+ display:block!important;width:72%!important;height:auto!important;max-width:100%!important;
+ max-height:55%!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;
+ object-fit:contain!important;
+}
+.project-view.logo-case .product-presentation .product-presentation-photo img{
+ width:100%!important;height:auto!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;
+}
+@media(max-width:700px){
+ .product-presentation-layout{grid-template-columns:minmax(0,1fr)}
+ .product-presentation-detail{min-height:190px}
+ .product-presentation-mark{width:42%;max-height:120px}
+ .product-presentation-heading{margin-bottom:12px;padding-right:40px}
+ .project-view.logo-case .product-presentation .product-presentation-mark{width:42%!important;max-height:120px!important}
+}

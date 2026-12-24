@@ -458,10 +458,12 @@
   @media(max-width:1100px){#projectGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
   @media(max-width:760px){#projectGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
+<link rel="stylesheet" href="assets/portfolio-about.css">
+<link rel="stylesheet" href="assets/product-presentation.css">
 </head>
 <body>
   <main class="site">
-    <header class="nav"><div class="brand">Eileen<small>PERSONAL PORTFOLIO</small></div><nav><a href="#">作品</a><a href="#">关于</a><a href="#">联系</a></nav></header>
+    <header class="nav"><div class="brand">Eileen<small>PERSONAL PORTFOLIO</small></div><nav><a href="#catalogue">作品</a><a href="#about">关于</a><a href="#contact">联系</a></nav></header>
     <section class="hero" id="hero">
       <div class="hero-media" aria-hidden="true"></div>
       <p class="hint">MOVE YOUR MOUSE TO EXPLORE</p>
@@ -489,11 +491,18 @@
         <button class="discipline"><small>08 / TICKETS</small><span>TICKET DESIGN</span><i class="play"></i></button>
       </div>
     </section>
-    <section class="about about-archive" id="about">
-      <div class="archive-meta"><span>VISUAL DESIGNER<br>PORTFOLIO</span><span>2026</span></div>
-      <h2 class="archive-title">ABOUT ME</h2><p class="archive-side-label">AI VISUAL DESIGN<br>3D ARTIST<br>VISUAL STORYTELLER</p>
-      <div class="archive-card"><div class="archive-photo"></div><p>VISUAL DESIGNER<br>PORTFOLIO 2026</p><i></i></div>
-        <section class="archive-copy"><div class="archive-person"><h3>EILEEN<br><small>LIANG YUAN</small></h3><p><b>BRAND DESIGNER</b> · 4 YEARS EXPERIENCE</p></div><p class="archive-intro">I create visual identities for brands that want to be remembered. My work combines strategy, expressive typography and bold systems across identity, packaging, digital and print.</p><div class="archive-tags"><span>AI VISUAL</span><span>BRAND IDENTITY</span><span>ART DIRECTION</span></div><h4>WORK EXPERIENCE <small>CLICK A POINT</small></h4><div class="archive-timeline"><button class="time"><b>2024.01 — PRESENT</b><span>Independent Brand Designer · Building identity systems and campaign stories.</span></button><button class="time"><b>2022.03 — 2023.12</b><span>Visual Designer · Brand identities, packaging and editorial directions.</span></button><button class="time"><b>2021.05 — 2022.02</b><span>Junior Designer · Digital experiences and social content.</span></button></div></section>
+    <section class="about about-archive eileen-about" id="about">
+      <div class="about-eyebrow"><span>ABOUT / EILEEN</span><span>AVAILABLE FOR PROJECTS</span></div>
+      <div class="about-layout">
+        <div><h2>Eileen</h2><p class="about-role">品牌设计师 · Brand Designer</p><p class="about-current">现任澳洲星科米兰品牌设计师</p></div>
+        <div><p class="about-description">我专注品牌视觉与平面设计，擅长将品牌定位转化为清晰、有辨识度的视觉表达。从标志与品牌形象，到包装、海报和数字设计，注重创意与实际应用的结合。</p>
+          <div class="about-services"><span>品牌策划</span><span>Logo / VI</span><span>包装设计</span><span>海报设计</span><span>画册排版</span><span>数字视觉</span><span>展陈设计</span></div>
+          <section class="about-contact" id="contact"><h3>合作联系</h3><p>欢迎品牌设计、包装及平面视觉项目合作。可通过分享此作品集的渠道联系我。</p>
+            <div class="contact-actions"><button type="button" id="copyContactEmail">复制合作需求模板</button></div>
+            <div class="copy-status" id="copyContactStatus" role="status"></div>
+          </section>
+        </div>
+      </div>
     </section>
   </main>
   <nav class="mobile-tabbar" aria-label="移动端快捷导航"><a href="#hero">首页</a><a href="#catalogue">作品</a><a href="#about">关于</a></nav>
@@ -750,7 +759,9 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       const generated=/^assets\/eileen-logo-explorations\/page-\d+\.jpg$/.test(coverAsset||'')
         ?coverAsset.replace('eileen-logo-explorations','logo-application-previews')
         :coverAsset==='assets/laoshadao-signage/laoshadao-logo.png'?'assets/logo-application-previews/laoshadao.jpg':null;
-      if(project.mockupImage||generated){
+      const presentation=createProductPresentation(project,coverAsset,generated);
+      if(presentation)detailGallery.prepend(presentation);
+      if(!presentation&&(project.mockupImage||generated)){
         const section=document.createElement('section');section.className='logo-application-section';
         const heading=document.createElement('h3');heading.textContent=generated?'应用示意':'应用效果';section.append(heading);
         const img=document.createElement('img');img.loading='lazy';img.src=webAsset(project.mockupImage||generated);img.alt=project.client+' 应用效果';
@@ -870,6 +881,10 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
     }
   }
   portfolioDisplayYears();
+</script>
+<script src="assets/product-presentation.js"></script>
+<script>
+document.getElementById("copyContactEmail").addEventListener("click",async()=>{const status=document.getElementById("copyContactStatus");const brief="项目名称：\n设计需求：\n预计交付时间：\n预算范围：\n联系方式：";try{await navigator.clipboard.writeText(brief);status.textContent="合作需求模板已复制"}catch(e){status.textContent=brief.replaceAll("\n"," · ")}});
 </script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+.about.about-archive.eileen-about{display:block!important;min-height:0!important;padding:clamp(30px,6vw,96px) clamp(18px,6vw,100px)!important;background:#f4f3ef!important;color:#20211f!important;overflow:visible!important}
+.about.about-archive.eileen-about:before,.about.about-archive.eileen-about:after{display:none}
+.eileen-about .about-eyebrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #b8b7b0;padding-bottom:14px;font-size:11px;letter-spacing:.16em;color:#55564f}
+.eileen-about .about-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,6vw,100px);padding-top:clamp(28px,5vw,80px)}
+.eileen-about h2{font-size:clamp(60px,12vw,180px);line-height:.85;letter-spacing:-.085em;margin:0 0 20px;color:#20211f!important;font-weight:700}
+.eileen-about .about-role{font-size:clamp(16px,2vw,27px);margin:0 0 12px;font-weight:600}
+.eileen-about .about-current{font-size:15px;color:#5b5c54;margin:0;line-height:1.6}
+.eileen-about .about-description{font-size:clamp(16px,1.5vw,22px);line-height:1.75;margin:0 0 26px;color:#30312c}
+.eileen-about .about-services{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.eileen-about .about-services span{border:1px solid #b9b8af;border-radius:24px;padding:7px 12px;font-size:13px}
+.eileen-about .about-contact{border-top:1px solid #b8b7b0;padding-top:20px}
+.eileen-about .about-contact h3{font-size:22px;margin:0 0 8px}
+.eileen-about .about-contact p{font-size:14px;color:#55564f;line-height:1.6;margin:0 0 15px}
+.eileen-about .contact-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eileen-about .contact-actions a,.eileen-about .contact-actions button{font:inherit;font-size:14px;text-decoration:none;border:1px solid #242520;border-radius:30px;padding:11px 17px;cursor:pointer}
+.eileen-about .contact-actions a{background:#242520;color:#fff}
+.eileen-about .contact-actions button{background:transparent;color:#242520}
+.eileen-about .contact-email{display:block;margin-top:12px;font-size:14px;user-select:all;overflow-wrap:anywhere}
+.eileen-about .copy-status{font-size:13px;margin-top:8px;color:#55564f}
+.nav nav a{font-size:13px!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;display:inline-block!important}
+.nav nav a:after{content:none!important}
+.nav nav a:not(:last-child){display:inline-block!important}
+.nav nav{gap:18px!important}
+@media(max-width:760px){
+ .eileen-about .about-layout{grid-template-columns:1fr;gap:24px}
+ .eileen-about h2{font-size:70px}
+ .nav nav a{font-size:11px!important}
+ .nav nav{gap:10px!important}
+}

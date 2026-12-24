@@ -17,10 +17,12 @@
   }
   function cards(c){
     const grid=el('div','grid');
-    catalog[c].items.slice(0,limit).forEach((p,i)=>{
+    const order=c===0?[6,7,9,10,3,2,5,...catalog[c].items.map((_,i)=>i).filter(i=>![6,7,9,10,3,2,5].includes(i))]:catalog[c].items.map((_,i)=>i);
+    order.slice(0,limit).forEach((id,i)=>{
+      const p=catalog[c].items[id];
       const b=el('button','card'), img=el('img');
       img.src=p.thumb;img.alt=p.title;img.loading=i<4?'eager':'lazy';img.decoding='async';
-      b.append(img,el('strong','',p.title),el('small','',p.year));b.onclick=()=>go(c,i);grid.append(b);
+      b.append(img,el('strong','',p.title),el('small','',p.year));b.onclick=()=>go(c,id);grid.append(b);
     });
     content.append(grid);
     if(limit<catalog[c].items.length){const b=el('button','more','显示更多');b.onclick=()=>{limit+=24;grid.remove();b.remove();cards(c);};content.append(b);}
@@ -54,7 +56,7 @@
     current=Number.isInteger(c)&&catalog[c]?c:0;limit=24;
     content.replaceChildren();window.scrollTo(0,0);back.hidden=!q.has('c');
     if(q.has('p')){detail(current,Number(q.get('p')),token);return;}
-    content.append(el('h1','', 'eileen作品集展示'),el('p','','品牌、海报与视觉设计作品'),categories(current),el('h2','',catalog[current].name));
+    content.append(el('div','mobile-eyebrow','PERSONAL PORTFOLIO'),el('h1','mobile-title','BRAND DESIGN'),el('p','','品牌、海报与视觉设计作品'),categories(current),el('h2','',catalog[current].name));
     cards(current);
   }
   window.addEventListener('hashchange',render);render();

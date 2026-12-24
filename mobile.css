@@ -25,3 +25,19 @@ dialog{border:0;padding:12px;background:#171717;color:white;width:100vw;height:1
 dialog img{display:block;width:100%;height:auto;margin:40px auto}
 #close-viewer{position:sticky;top:0;float:right;border:1px solid #777;background:#222;color:white;border-radius:20px;padding:8px 14px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The same dark visual identity used by the desktop portfolio. */
+@media(max-width:700px){
+  #mobile-app{color:#f3f1ed;background:#151313;min-height:100vh}
+  #mobile-app header{background:#191616;border-color:#302a29;padding:14px 18px}
+  #mobile-app header a,#mobile-app #back{color:#f3f1ed}
+  #mobile-app main{padding:22px 16px 48px}
+  #mobile-app .mobile-eyebrow{font-size:10px;letter-spacing:.18em;color:#aaa19d}
+  #mobile-app .mobile-title{font-size:clamp(38px,11vw,72px);line-height:.9;letter-spacing:-.075em;margin:12px 0}
+  #mobile-app p,#mobile-app small{color:#b9b2ae}
+  #mobile-app .categories button,#mobile-app .more{background:#242020;border-color:#403735;color:#ddd5d0}
+  #mobile-app .categories button[aria-current=true]{background:#f3f1ed;color:#211b19;border-color:#f3f1ed}
+  #mobile-app .card{color:#f3f1ed}
+  #mobile-app .card img,#mobile-app .gallery img{background:#292323}
+  #mobile-app .card img{border:1px solid #352d2b}
+}

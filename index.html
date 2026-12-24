@@ -305,7 +305,48 @@
       .hero.case-switch .hero-media{opacity:1!important}
     }
   </style>
-  </head>
+<style>
+  /* Draw close icons with CSS so they remain visible with system fonts. */
+  .category-close, #closeView {
+    position: absolute;
+    display: grid !important;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #777 !important;
+    border-radius: 50%;
+    background: #202122 !important;
+    color: #fff !important;
+    font-size: 0 !important;
+    cursor: pointer;
+    transition: background-color .18s, color .18s;
+  }
+  .category-top { position: relative; }
+  .category-close { top: 10px; right: 0; }
+  #closeView { position: fixed; }
+  .category-close::before, .category-close::after,
+  #closeView::before, #closeView::after {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 2px;
+    left: 50%;
+    top: 50%;
+    border: 0;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .category-close::after, #closeView::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .category-close:hover, .category-close:focus-visible, .category-close:active,
+  #closeView:hover, #closeView:focus-visible, #closeView:active {
+    background: #e5e5e5 !important;
+    color: #222 !important;
+    border-color: #aaa !important;
+  }
+</style>
+</head>
 <body>
   <main class="site">
     <header class="nav"><div class="brand">Eileen<small>PERSONAL PORTFOLIO</small></div><nav><a href="#">作品</a><a href="#">关于</a><a href="#">联系</a></nav></header>

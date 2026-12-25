@@ -706,7 +706,20 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       art.classList.add('poster-carousel-cover');
       art.style.backgroundImage='none';
       art.innerHTML='<div class="poster-carousel"><div class="poster-carousel-track">'+pages.map((image,i)=>'<figure class="poster-carousel-slide '+(i===0?'active':'')+'" data-slide="'+i+'"><img loading="lazy" decoding="async" src="'+webAsset(image)+'" alt="'+project.client+' complete poster '+String(i+1)+'"></figure>').join('')+'</div><div class="poster-swipe-hint">← 左右滑动查看 · '+String(pages.length)+' 张 →</div><div class="poster-carousel-ui"><span class="poster-carousel-count">01 / '+String(pages.length).padStart(2,'0')+'</span><div class="poster-carousel-dots">'+pages.map((_,i)=>'<button type="button" class="'+(i===0?'active':'')+'" data-poster-dot="'+i+'" aria-label="Show poster '+String(i+1)+'"><i></i></button>').join('')+'</div><button type="button" class="poster-carousel-next">NEXT POSTER</button></div></div>';
-      detailGallery.innerHTML='<section class="poster-presentation-note"><div><h3>CAMPAIGN IN CONTEXT</h3><p>完整原作以轮播形式呈现，保留每一张海报的完整构图；每一张海报均配有独立的空间样机展示，以城市橱窗、地铁灯箱与展览墙三种传播媒介呈现，避免以同一种场景重复铺陈。</p></div><span>ORIGINALS + SPATIAL MOCKUPS</span></section>'+pages.map((image,i)=>'<div class="poster-mockup poster-campaign-scene '+['scene-city','scene-metro','scene-exhibition'][i%3]+' scene-index-'+i+'"><img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' poster mockup '+String(i+1)+'"></div>').join('');
+      detailGallery.replaceChildren();
+      const sources=[...new Set([project.cover,...pages].filter(x=>typeof x==='string'))];
+      const mapped=sources.filter(x=>window.posterSpatialMap?.[normalizeWebAsset(x)]);
+      if(mapped.length){
+        const section=document.createElement('section');section.className='poster-photo-applications';
+        const heading=document.createElement('h3');heading.textContent='海报应用效果';section.append(heading);
+        for(const [i,source] of mapped.entries()){
+          const figure=document.createElement('figure');
+          const img=document.createElement('img');img.loading='lazy';img.decoding='async';
+          img.src=window.posterSpatialMap[normalizeWebAsset(source)];img.alt=project.client+' 海报应用效果 '+(i+1);
+          figure.append(img);section.append(figure);
+        }
+        detailGallery.append(section);
+      }
       const slides=Array.from(art.querySelectorAll('.poster-carousel-slide')),dots=Array.from(art.querySelectorAll('[data-poster-dot]')),count=art.querySelector('.poster-carousel-count'),track=art.querySelector('.poster-carousel-track');
       const selectPoster=(next)=>{const active=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');if(window.matchMedia('(max-width:760px)').matches)track.scrollTo({left:active*track.clientWidth,behavior:'smooth'});};
       let swipeStart=null;track.addEventListener('touchstart',e=>{swipeStart=e.touches[0].clientX},{passive:true});track.addEventListener('touchend',e=>{if(swipeStart===null)return;const dx=e.changedTouches[0].clientX-swipeStart;swipeStart=null;if(Math.abs(dx)>45){const active=slides.findIndex(x=>x.classList.contains('active'));selectPoster(active+(dx<0?1:-1));}},{passive:true});track.addEventListener('scroll',()=>{if(!window.matchMedia('(max-width:760px)').matches)return;const active=Math.round(track.scrollLeft/track.clientWidth);if(active>=0&&active<slides.length){slides.forEach((slide,i)=>slide.classList.toggle('active',i===active));dots.forEach((dot,i)=>dot.classList.toggle('active',i===active));count.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');}},{passive:true});
@@ -913,5 +926,5 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
 </dialog>
 <script src="assets/wechat-contact.js"></script>
 <script src="assets/portfolio-locale.js"></script>
-</body>
+<style>.poster-photo-applications{width:100%;min-width:0}.poster-photo-applications h3{font-size:clamp(20px,3vw,36px);margin:0 0 18px}.poster-photo-applications figure{margin:0 0 20px}.poster-photo-applications img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}</style><script src="poster-spatial-map.js"></script></body>
 </html>

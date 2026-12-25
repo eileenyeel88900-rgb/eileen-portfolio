@@ -783,8 +783,8 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
     Object.values(projects).flat().forEach(project=>{
       const name=curatedCovers[project.cover];
       if(name){
-        project.curatedCover=name==='exhibition'?'assets/exhibition-acrylic/main.jpg':'assets/curated-covers/'+name+'.jpg';
-        if(name==='exhibition')project.curatedDetail='assets/exhibition-acrylic/main.jpg';
+        project.curatedCover=name==='exhibition'?'assets/exhibition-pvc/main.jpg':'assets/curated-covers/'+name+'.jpg';
+        if(name==='exhibition')project.curatedDetail='assets/exhibition-pvc/main.jpg';
         if(name==='price-tags')project.curatedDetail='assets/curated-covers/price-tag-scene.jpg';
       }
     });
@@ -872,8 +872,8 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       }
     }else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}if(project.cover==='assets/laoshadao-signage/exhibition-design-01.jpg'){
         const section=document.createElement('section');section.className='spatial-applications';
-        const heading=document.createElement('h3');heading.textContent='异形亚克力展会物料';section.append(heading);
-        const img=document.createElement('img');img.loading='lazy';img.src='assets/exhibition-acrylic/secondary.jpg';img.alt='展会异形亚克力展示效果';section.append(img);
+        const heading=document.createElement('h3');heading.textContent='异形 PVC 展会物料';section.append(heading);
+        const img=document.createElement('img');img.loading='lazy';img.src='assets/exhibition-pvc/secondary.jpg';img.alt='展会异形 PVC 展示效果';section.append(img);
         detailGallery.prepend(section);
       }
       if(!isUi&&project.cover==='assets/kmilan-shower-detail-pages/page-01.jpg'){ 

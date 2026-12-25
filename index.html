@@ -768,7 +768,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       if(!isPosterProject&&coverAsset){
         art.style.backgroundImage='none';art.innerHTML='';
         const image=document.createElement('img');image.className='detail-original';
-        image.src=webAsset(coverAsset);image.alt=project.client+' 原稿';art.append(image);
+        image.src=coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'?'assets/kmilan-restored/scene-01.jpg':webAsset(coverAsset);image.alt=project.client+(coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'?' AI 场景复原示意':' 原稿');art.append(image);if(coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'){const badge=document.createElement('span');badge.textContent='AI 场景复原示意';art.append(badge);}
       }projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){
       const allImages=[...new Set([coverAsset,...pages].filter(x=>typeof x==='string'))];
       const applications=allImages.filter(x=>/application|mockup/i.test(x));
@@ -804,7 +804,24 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         const img=document.createElement('img');img.loading='lazy';img.src=webAsset(marks[0]);img.alt=project.client+' 应用示意';
         scene.append(img);details.append(scene);detailGallery.append(details);
       }
-    }else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
+    }else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}if(project.cover==='assets/kmilan-shower-detail-pages/page-01.jpg'){
+        const section=document.createElement('section');section.className='spatial-applications';
+        const heading=document.createElement('h3');heading.textContent='高清场景复原示意';section.append(heading);
+        const note=document.createElement('p');note.textContent='根据原稿画面生成的场景示意，完整原稿保留在下方。';section.append(note);
+        for(let i=1;i<=4;i++){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src='assets/kmilan-restored/scene-0'+i+'.jpg';img.alt='KMILAN 场景复原示意 '+i;section.append(img);}
+        const original=document.createElement('h3');original.textContent='完整原稿';detailGallery.prepend(original);detailGallery.prepend(section);
+      }
+      if(window.productSpatialMap?.[project.cover]){
+        const section=document.createElement('section');section.className='spatial-applications';
+        const heading=document.createElement('h3');heading.textContent='实物应用样机';section.append(heading);
+        const note=document.createElement('p');note.textContent='根据原设计制作的应用示意。';section.append(note);
+        for(const source of [...new Set([project.cover,...(project.gallery||[])])]){
+          const target=window.productSpatialMap[source];if(!target)continue;
+          const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=target;img.alt=project.client+' 实物应用样机';section.append(img);
+        }
+        detailGallery.prepend(section);
+      }
+      manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
     document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');arrangeProjectCards();projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
     document.querySelector('#closeCategory').addEventListener('click',()=>{categoryView.classList.remove('show');categoryView.setAttribute('aria-hidden','true')});
     document.querySelectorAll('.about-side a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelectorAll('.about-side a').forEach(item=>item.classList.remove('active'));document.querySelectorAll('.about-block').forEach(item=>item.classList.remove('focus'));link.classList.add('active');const block=document.querySelector('#'+link.dataset.target);block.classList.add('focus');block.scrollIntoView({behavior:'smooth',block:'center'})}));
@@ -926,5 +943,5 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
 </dialog>
 <script src="assets/wechat-contact.js"></script>
 <script src="assets/portfolio-locale.js"></script>
-<style>.poster-photo-applications{width:100%;min-width:0}.poster-photo-applications h3{font-size:clamp(20px,3vw,36px);margin:0 0 18px}.poster-photo-applications figure{margin:0 0 20px}.poster-photo-applications img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}</style><script src="poster-spatial-map.js"></script></body>
+<style>.poster-photo-applications{width:100%;min-width:0}.poster-photo-applications h3{font-size:clamp(20px,3vw,36px);margin:0 0 18px}.poster-photo-applications figure{margin:0 0 20px}.poster-photo-applications img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}</style><script src="poster-spatial-map.js"></script><style>.spatial-applications{width:100%;min-width:0}.spatial-applications h3{font-size:clamp(22px,3vw,36px);margin:0 0 12px}.spatial-applications p{font-size:14px;line-height:1.6;margin:0 0 20px}.spatial-applications img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 0 20px}</style><script src="product-spatial-map.js"></script></body>
 </html>

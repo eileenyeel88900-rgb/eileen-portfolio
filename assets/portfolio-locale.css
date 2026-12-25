@@ -10,3 +10,15 @@
  .locale-place svg{width:13px;height:13px}
 }
 @media(max-width:360px){.nav .locale-switch{gap:7px;margin-right:6px}}
+.nav nav a{font-size:12px!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent!important;display:inline-block!important;color:#f4f3ef!important}
+.nav nav a:after{content:none!important;display:none!important}
+.nav nav a:hover,.nav nav a:focus-visible{text-decoration:underline}
+@media(max-width:700px){
+ .nav nav{display:none!important}
+ .nav .locale-switch{margin-right:0}
+ html body,html body .site{padding-bottom:0!important;background-color:#0b0c0d!important}
+ .site .about.about-archive{padding-bottom:calc(42px + 64px)!important}
+ .mobile-tabbar{background:#0b0c0deF!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+ .mobile-tabbar a,.mobile-tabbar a:before{color:#b5b8b9!important}
+ .mobile-tabbar a:first-child,.mobile-tabbar a:first-child:before{color:#fff!important}
+}

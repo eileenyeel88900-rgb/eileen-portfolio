@@ -764,6 +764,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       project.uiCase=true;
       const name=uiCoverNames[project.cover];
       project.uiCover=name?'assets/ui-covers/'+name+'.jpg':project.cover;
+      if(name)project.uiPortrait='assets/ui-covers/portrait-'+name+'.jpg';
     });
     projects['STOREFRONT GRAPHICS'].forEach(project=>{project.storefrontCase=true;project.uiCover='assets/ui-covers/meibaoer.jpg';});
     projects['其他设计']=[...projects['TICKET DESIGN'],...projects['STOREFRONT GRAPHICS']];
@@ -881,7 +882,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         detailGallery.after(notes);
       }
       manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
-    document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.dataset.category||item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.merchScene||project.uiCover||project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');arrangeProjectCards();projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
+    document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.dataset.category||item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.uiPortrait||project.merchScene||project.uiCover||project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');arrangeProjectCards();projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
     document.querySelector('#closeCategory').addEventListener('click',()=>{categoryView.classList.remove('show');categoryView.setAttribute('aria-hidden','true')});
     document.querySelectorAll('.about-side a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelectorAll('.about-side a').forEach(item=>item.classList.remove('active'));document.querySelectorAll('.about-block').forEach(item=>item.classList.remove('focus'));link.classList.add('active');const block=document.querySelector('#'+link.dataset.target);block.classList.add('focus');block.scrollIntoView({behavior:'smooth',block:'center'})}));
     document.querySelectorAll('.time').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.time').forEach(other=>other.classList.remove('active'));item.classList.add('active')}));
@@ -1067,6 +1068,10 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
 .project-view.merchandise-case .detail-gallery figcaption{font-size:13px;padding:9px 0 0}
 .project-view.merchandise-case .merch-originals summary{cursor:pointer;padding:16px 0;border-top:1px solid #777}
 .project-view.merchandise-case .merch-originals img{margin:16px 0}
+</style>
+<style>
+.category-view[data-category="UI / UX"] .project-tile .tile-image{aspect-ratio:3/4!important;height:auto!important;overflow:hidden!important}
+.category-view[data-category="UI / UX"] .project-tile .tile-image img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
 </style>
 </body>
 </html>

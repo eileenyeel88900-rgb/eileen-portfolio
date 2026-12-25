@@ -1,0 +1,17 @@
+.archive-contact{margin-top:28px;padding-top:16px;border-top:1px solid currentColor}
+.archive-contact h4{margin:0 0 8px}
+.archive-contact p{font-size:14px;line-height:1.6;margin:0 0 12px}
+.wechat-entry,.wechat-copy{font:inherit;cursor:pointer;border:1px solid currentColor;border-radius:30px;padding:10px 17px}
+.wechat-entry{background:transparent;color:inherit;font-size:14px}
+.wechat-entry span{margin-left:6px}
+.wechat-dialog{width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid #c9c6bd;border-radius:20px;background:#f6f4ee;color:#22231f;padding:26px;box-shadow:0 20px 70px #0004}
+.wechat-dialog::backdrop{background:#0008}
+.wechat-close{position:absolute;right:16px;top:14px;width:32px;height:32px;border:1px solid #bcbab1;border-radius:50%;background:transparent;color:#222;font-size:23px;cursor:pointer}
+.wechat-kicker{font-size:10px;letter-spacing:.15em;color:#64645c;margin:0 0 20px}
+.wechat-dialog h2{font-size:27px;margin:0 0 8px}
+.wechat-dialog p{font-size:14px;line-height:1.6;margin:0 0 18px;color:#55564f}
+.wechat-id{display:grid;gap:5px;background:#e9e7de;padding:14px;border-radius:10px;user-select:all}
+.wechat-id small{font-size:11px;color:#55564f}
+.wechat-id strong{font-size:20px;overflow-wrap:anywhere}
+.wechat-copy{display:block;width:100%;margin-top:14px;background:#252620;color:#fff}
+.wechat-status{font-size:12px;color:#55564f;min-height:16px;margin-top:7px}

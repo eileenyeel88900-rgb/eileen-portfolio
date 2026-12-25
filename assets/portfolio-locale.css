@@ -1,0 +1,12 @@
+.nav .locale-switch{display:flex;align-items:center;gap:14px;color:#f5f4ef;margin-left:auto;margin-right:20px;font-size:12px;white-space:nowrap}
+.locale-place,.locale-options{display:flex;align-items:center;gap:5px}
+.locale-place svg{width:15px;height:15px;flex:none}
+.locale-options button{font:inherit;color:inherit;background:none;border:0;padding:4px 2px;cursor:pointer;opacity:.55}
+.locale-options button[aria-pressed="true"]{opacity:1;font-weight:700}
+.locale-options button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.locale-options span{opacity:.5}
+@media(max-width:760px){
+ .nav .locale-switch{gap:10px;margin-right:10px;font-size:10px}
+ .locale-place svg{width:13px;height:13px}
+}
+@media(max-width:360px){.nav .locale-switch{gap:7px;margin-right:6px}}

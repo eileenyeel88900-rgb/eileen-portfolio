@@ -458,12 +458,14 @@
   @media(max-width:1100px){#projectGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
   @media(max-width:760px){#projectGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
-<link rel="stylesheet" href="assets/portfolio-about.css">
+
 <link rel="stylesheet" href="assets/product-presentation.css">
+<link rel="stylesheet" href="assets/wechat-contact.css">
+<link rel="stylesheet" href="assets/portfolio-locale.css">
 </head>
 <body>
   <main class="site">
-    <header class="nav"><div class="brand">Eileen<small>PERSONAL PORTFOLIO</small></div><nav><a href="#catalogue">作品</a><a href="#about">关于</a><a href="#contact">联系</a></nav></header>
+    <header class="nav"><div class="brand">Eileen<small>PERSONAL PORTFOLIO</small></div><div class="locale-switch" aria-label="地点与语言">  <span class="locale-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><span class="locale-place-label">中国</span></span>  <span class="locale-options" aria-label="语言"><button type="button" data-set-language="zh" aria-pressed="true" aria-label="中文">中</button><span aria-hidden="true">/</span><button type="button" data-set-language="en" aria-pressed="false" aria-label="English">EN</button></span></div><nav><a href="#catalogue">作品</a><a href="#about">关于</a><a href="#contact">联系</a></nav></header>
     <section class="hero" id="hero">
       <div class="hero-media" aria-hidden="true"></div>
       <p class="hint">MOVE YOUR MOUSE TO EXPLORE</p>
@@ -491,18 +493,22 @@
         <button class="discipline"><small>08 / TICKETS</small><span>TICKET DESIGN</span><i class="play"></i></button>
       </div>
     </section>
-    <section class="about about-archive eileen-about" id="about">
-      <div class="about-eyebrow"><span>ABOUT / EILEEN</span><span>AVAILABLE FOR PROJECTS</span></div>
-      <div class="about-layout">
-        <div><h2>Eileen</h2><p class="about-role">品牌设计师 · Brand Designer</p><p class="about-current">现任澳洲星科米兰品牌设计师</p></div>
-        <div><p class="about-description">我专注品牌视觉与平面设计，擅长将品牌定位转化为清晰、有辨识度的视觉表达。从标志与品牌形象，到包装、海报和数字设计，注重创意与实际应用的结合。</p>
-          <div class="about-services"><span>品牌策划</span><span>Logo / VI</span><span>包装设计</span><span>海报设计</span><span>画册排版</span><span>数字视觉</span><span>展陈设计</span></div>
-          <section class="about-contact" id="contact"><h3>合作联系</h3><p>欢迎品牌设计、包装及平面视觉项目合作。可通过分享此作品集的渠道联系我。</p>
-            <div class="contact-actions"><button type="button" id="copyContactEmail">复制合作需求模板</button></div>
-            <div class="copy-status" id="copyContactStatus" role="status"></div>
-          </section>
-        </div>
-      </div>
+    <section class="about about-archive" id="about">
+      <div class="archive-meta"><span>VISUAL DESIGNER<br>PORTFOLIO</span><span>2026</span></div>
+      <h2 class="archive-title">ABOUT ME</h2><p class="archive-side-label">BRAND IDENTITY<br>GRAPHIC DESIGN<br>ART DIRECTION</p>
+      <div class="archive-card"><div class="archive-photo"></div><p>VISUAL DESIGNER<br>PORTFOLIO 2026</p><i></i></div>
+        <section class="archive-copy">
+          <div class="archive-person"><h3>EILEEN<br><small>BRAND DESIGNER</small></h3><p><b>品牌设计师</b> · 现任澳洲星科米兰</p></div>
+          <p class="archive-intro">我专注品牌视觉与平面设计，致力于将品牌定位转化为清晰、有辨识度的视觉表达。作品涵盖品牌形象、包装、海报、画册与数字视觉。</p>
+          <div class="archive-tags"><span>BRAND IDENTITY</span><span>PACKAGING</span><span>ART DIRECTION</span></div>
+          <h4>DESIGN PROFILE <small>设计方向</small></h4>
+          <div class="archive-timeline">
+            <button class="time"><b>现任</b><span>澳洲星科米兰 · 品牌设计师</span></button>
+            <button class="time"><b>设计方向</b><span>品牌策划、Logo / VI、包装与视觉传播</span></button>
+            <button class="time"><b>项目服务</b><span>海报、画册排版、数字视觉与展陈设计</span></button>
+          </div>
+          <section class="archive-contact" id="contact"><h4>合作联系</h4><p>欢迎品牌设计与平面视觉项目合作。</p><button class="wechat-entry" type="button" id="openWechat">添加微信 <span aria-hidden="true">↗</span></button></section>
+        </section>
     </section>
   </main>
   <nav class="mobile-tabbar" aria-label="移动端快捷导航"><a href="#hero">首页</a><a href="#catalogue">作品</a><a href="#about">关于</a></nav>
@@ -883,8 +889,17 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
   portfolioDisplayYears();
 </script>
 <script src="assets/product-presentation.js"></script>
-<script>
-document.getElementById("copyContactEmail").addEventListener("click",async()=>{const status=document.getElementById("copyContactStatus");const brief="项目名称：\n设计需求：\n预计交付时间：\n预算范围：\n联系方式：";try{await navigator.clipboard.writeText(brief);status.textContent="合作需求模板已复制"}catch(e){status.textContent=brief.replaceAll("\n"," · ")}});
-</script>
+
+<dialog id="wechatDialog" class="wechat-dialog" aria-labelledby="wechatTitle">
+  <button type="button" class="wechat-close" id="closeWechat" aria-label="关闭">×</button>
+  <div class="wechat-kicker">WECHAT / EILEEN</div>
+  <h2 id="wechatTitle">添加微信</h2>
+  <p>复制微信号，在微信中搜索添加。</p>
+  <div class="wechat-id"><small>微信号</small><strong id="wechatId">xinlinye123</strong></div>
+  <button type="button" id="copyWechat" class="wechat-copy">复制微信号</button>
+  <div id="wechatStatus" class="wechat-status" role="status"></div>
+</dialog>
+<script src="assets/wechat-contact.js"></script>
+<script src="assets/portfolio-locale.js"></script>
 </body>
 </html>

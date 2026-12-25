@@ -461,7 +461,19 @@
 
 <link rel="stylesheet" href="assets/product-presentation.css">
 <link rel="stylesheet" href="assets/wechat-contact.css">
-<link rel="stylesheet" href="assets/portfolio-locale.css">
+<link rel="stylesheet" href="assets/portfolio-locale.css?v=footer-spacing-1">
+<style id="final-layout-fixes">
+html,body,body .site{background:#0b0c0d!important;padding-bottom:0!important}
+body .site{display:flow-root;min-height:0!important}
+header.nav .brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;line-height:1.18!important;letter-spacing:-.045em!important;white-space:nowrap}
+header.nav .brand small{display:block!important;margin:0!important;line-height:1.35!important;font-size:8px!important;letter-spacing:.14em!important}
+header.nav nav a{display:inline-block!important;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;line-height:1.5!important;color:#f4f3ef!important}
+header.nav nav a:before,header.nav nav a:after{content:none!important;display:none!important}
+.mobile-tabbar{background:#0b0c0d!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.mobile-tabbar a,.mobile-tabbar a:before{color:#b5b8b9!important}
+.mobile-tabbar a:first-child,.mobile-tabbar a:first-child:before{color:#fff!important}
+@media(max-width:760px){header.nav nav{display:none!important}header.nav{min-height:64px!important}body .site .about.about-archive{padding-bottom:calc(24px + 64px)!important}}
+</style>
 </head>
 <body>
   <main class="site">

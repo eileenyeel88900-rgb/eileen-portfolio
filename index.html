@@ -502,8 +502,7 @@ header.nav nav a:before,header.nav nav a:after{content:none!important;display:no
         <button class="discipline"><small>05 / PRINT</small><span>EDITORIAL DESIGN</span><i class="play"></i></button>
         <button class="discipline"><small>06 / RETAIL</small><span>RETAIL DISPLAY</span><i class="play"></i></button>
         <button class="discipline"><small>07 / CAMPAIGN</small><span>POSTER DESIGN</span><i class="play"></i></button>
-        <button class="discipline"><small>08 / TICKETS</small><span>TICKET DESIGN</span><i class="play"></i></button>
-        <button class="discipline storefront-discipline"><small>09 / ONLINE STORE</small><span>STOREFRONT GRAPHICS</span><i class="play"></i></button>
+        <button class="discipline other-discipline"><small>08 / OTHER DESIGN</small><span>其他设计</span><i class="play"></i></button>
       </div>
     </section>
     <section class="about about-archive" id="about">
@@ -767,6 +766,8 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       project.uiCover=name?'assets/ui-covers/'+name+'.jpg':project.cover;
     });
     projects['STOREFRONT GRAPHICS'].forEach(project=>{project.storefrontCase=true;project.uiCover='assets/ui-covers/meibaoer.jpg';});
+    projects['其他设计']=[...projects['TICKET DESIGN'],...projects['STOREFRONT GRAPHICS']];
+    categoryCopy['其他设计']='其他设计项目，包括门票、线上店铺视觉及其他独立设计。';
     let masonryObserver=null,masonryFrame=0;
     function arrangeProjectCards(){
       if(masonryObserver)masonryObserver.disconnect();
@@ -1021,9 +1022,9 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
 .project-view.ui-case .ui-case-notes b,.project-view.ui-case .ui-case-notes h3{color:#f3f3f0!important}
 </style>
 <style>
-.catalogue-list .storefront-discipline{background-image:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.08)),url('assets/ui-covers/meibaoer.jpg')!important;background-size:cover!important;background-position:center!important}
-.category-view[data-category="STOREFRONT GRAPHICS"] .project-tile .tile-image{width:100%!important;aspect-ratio:16/9!important;height:auto!important;overflow:hidden!important}
-.category-view[data-category="STOREFRONT GRAPHICS"] .project-tile .tile-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.catalogue-list .other-discipline{background-image:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.08)),url('assets/ui-covers/meibaoer.jpg')!important;background-size:cover!important;background-position:center!important}
+.category-view[data-category="其他设计"] .project-tile .tile-image{width:100%!important;aspect-ratio:16/9!important;height:auto!important;overflow:hidden!important}
+.category-view[data-category="其他设计"] .project-tile .tile-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
 </style>
 </body>
 </html>

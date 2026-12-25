@@ -500,9 +500,9 @@ header.nav nav a:before,header.nav nav a:after{content:none!important;display:no
         <button class="discipline"><small>03 / OBJECT</small><span>PACKAGING</span><i class="play"></i></button>
         <button class="discipline"><small>04 / DIGITAL</small><span>UI / UX</span><i class="play"></i></button>
         <button class="discipline"><small>05 / PRINT</small><span>EDITORIAL DESIGN</span><i class="play"></i></button>
-        <button class="discipline"><small>06 / RETAIL</small><span>RETAIL DISPLAY</span><i class="play"></i></button>
-        <button class="discipline"><small>07 / CAMPAIGN</small><span>POSTER DESIGN</span><i class="play"></i></button>
-        <button class="discipline" data-category="其他设计"><small>08 / OTHER</small><span>OTHER DESIGN</span><i class="play"></i></button>
+
+        <button class="discipline"><small>06 / CAMPAIGN</small><span>POSTER DESIGN</span><i class="play"></i></button>
+        <button class="discipline" data-category="其他设计"><small>07 / OTHER</small><span>OTHER DESIGN</span><i class="play"></i></button>
       </div>
     </section>
     <section class="about about-archive" id="about">
@@ -767,8 +767,8 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       if(name)project.uiPortrait='assets/ui-covers/portrait-'+name+'.jpg';
     });
     projects['STOREFRONT GRAPHICS'].forEach(project=>{project.storefrontCase=true;project.uiCover='assets/ui-covers/meibaoer.jpg';});
-    projects['其他设计']=[...projects['TICKET DESIGN'],...projects['STOREFRONT GRAPHICS']];
-    categoryCopy['其他设计']='其他设计项目，包括门票、线上店铺视觉及其他独立设计。';
+    projects['其他设计']=[...projects['RETAIL DISPLAY'],...projects['TICKET DESIGN'],...projects['STOREFRONT GRAPHICS']];
+    categoryCopy['其他设计']='展陈、门票、线上店铺视觉及其他独立设计项目。';
     projects['PACKAGING'].filter(project=>project.cover==='assets/woworld-camp-merchandise/backpack.png').forEach(project=>{
       project.merchScene='assets/woworld-camp-merchandise/studio-application.jpg';
     });

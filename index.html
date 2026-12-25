@@ -745,6 +745,20 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
     movePoster(/HOME FACTORY IMAGE/,'BRANDING');
     projects['POSTER DESIGN']=projects['POSTER DESIGN'].filter(p=>!/^KMILAN OUTDOOR<br>RAPID$/.test(p.title));
     categoryCopy['TICKET DESIGN']='Admission tickets and related printed materials.';
+    // UI covers are landscape entry images. The original long pages remain in each case.
+    const uiCoverNames={
+      'assets/web/kmilan-stota-digital-card-web.jpg':'profile',
+      'assets/kmilan-mini-program-pages/page-01.jpg':'mini',
+      'assets/kmilan-shower-detail-pages/page-01.jpg':'shower',
+      'assets/web/kmilan-website-homepage-web.jpg':'website',
+      'assets/product-details/6132-kitchen-faucet-detail.jpg':'product',
+      'assets/meibaoer-meituan-store/campaign-header.jpg':'meibaoer'
+    };
+    projects['UI / UX'].forEach(project=>{
+      project.uiCase=true;
+      const name=uiCoverNames[project.cover];
+      project.uiCover=name?'assets/ui-covers/'+name+'.jpg':project.cover;
+    });
     let masonryObserver=null,masonryFrame=0;
     function arrangeProjectCards(){
       if(masonryObserver)masonryObserver.disconnect();
@@ -764,7 +778,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       }
       update();
     }
-    const showProject=(project)=>{const isLogo=project.services.includes('Logo Design'),isPosterProject=/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
+    const showProject=(project)=>{document.querySelector('.ui-case-notes')?.remove();const isUi=project.uiCase===true,isLogo=project.services.includes('Logo Design'),isPosterProject=!isUi&&/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=(isUi&&project.uiCover)||(isLogo&&project.logoCover)||project.cover;const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+'.png'):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('ui-case',isUi);view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
       if(!isPosterProject&&coverAsset){
         art.style.backgroundImage='none';art.innerHTML='';
         const image=document.createElement('img');image.className='detail-original';
@@ -804,14 +818,21 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         const img=document.createElement('img');img.loading='lazy';img.src=webAsset(marks[0]);img.alt=project.client+' 应用示意';
         scene.append(img);details.append(scene);detailGallery.append(details);
       }
-    }else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}if(project.cover==='assets/kmilan-shower-detail-pages/page-01.jpg'){
+    }else if(isUi){
+      detailGallery.replaceChildren();
+      const originals=[...new Set(pages.filter(x=>typeof x==='string'&&!/\/mockups\//.test(x)))];
+      for(const [i,source] of originals.entries()){
+        const img=document.createElement('img');img.loading='lazy';img.decoding='async';
+        img.src=normalizeWebAsset(source);img.alt=project.client+' 完整页面 '+(i+1);detailGallery.append(img);
+      }
+    }else{detailGallery.innerHTML=pages.map((image,i)=>typeof image==='string'?'<img loading="lazy" src="'+webAsset(image)+'" alt="'+project.client+' visual '+String(i+1)+'">':'<div class="poster-mockup '+image.mockup+'">'+image.posters.map((poster,j)=>'<img loading="lazy" src="'+webAsset(poster)+'" alt="'+project.client+' poster application '+String(j+1)+'">').join('')+'</div>').join('');}if(!isUi&&project.cover==='assets/kmilan-shower-detail-pages/page-01.jpg'){
         const section=document.createElement('section');section.className='spatial-applications';
         const heading=document.createElement('h3');heading.textContent='高清场景复原示意';section.append(heading);
         const note=document.createElement('p');note.textContent='根据原稿画面生成的场景示意，完整原稿保留在下方。';section.append(note);
         for(let i=1;i<=4;i++){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src='assets/kmilan-restored/scene-0'+i+'.jpg';img.alt='KMILAN 场景复原示意 '+i;section.append(img);}
         const original=document.createElement('h3');original.textContent='完整原稿';detailGallery.prepend(original);detailGallery.prepend(section);
       }
-      if(window.productSpatialMap?.[project.cover]){
+      if(!isUi&&window.productSpatialMap?.[project.cover]){
         const section=document.createElement('section');section.className='spatial-applications';
         const heading=document.createElement('h3');heading.textContent='实物应用样机';section.append(heading);
         const note=document.createElement('p');note.textContent='根据原设计制作的应用示意。';section.append(note);
@@ -821,8 +842,18 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         }
         detailGallery.prepend(section);
       }
+      if(isUi){
+        const notes=document.createElement('section');notes.className='ui-case-notes';
+        for(const source of document.querySelectorAll('.detail-content .detail-facts,.detail-content .detail-copy')){
+          const copy=source.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));notes.append(copy);
+        }
+        if(project.uiCover==='assets/ui-covers/product.jpg'){
+          const note=document.createElement('p');note.textContent='封面为 AI 场景示意，以上为完整设计原稿。';notes.prepend(note);
+        }
+        detailGallery.after(notes);
+      }
       manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
-    document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');arrangeProjectCards();projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
+    document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.uiCover||project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');arrangeProjectCards();projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
     document.querySelector('#closeCategory').addEventListener('click',()=>{categoryView.classList.remove('show');categoryView.setAttribute('aria-hidden','true')});
     document.querySelectorAll('.about-side a').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelectorAll('.about-side a').forEach(item=>item.classList.remove('active'));document.querySelectorAll('.about-block').forEach(item=>item.classList.remove('focus'));link.classList.add('active');const block=document.querySelector('#'+link.dataset.target);block.classList.add('focus');block.scrollIntoView({behavior:'smooth',block:'center'})}));
     document.querySelectorAll('.time').forEach(item=>item.addEventListener('click',()=>{document.querySelectorAll('.time').forEach(other=>other.classList.remove('active'));item.classList.add('active')}));
@@ -958,5 +989,28 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
   height:auto!important;max-height:none!important;object-fit:contain!important;
  }
 }
-</style></body>
+</style><style>
+.category-view[data-category="UI / UX"] .project-tile .tile-image{width:100%!important;aspect-ratio:16/9!important;height:auto!important;overflow:hidden!important;border-radius:0!important;background:#151515!important}
+.category-view[data-category="UI / UX"] .project-tile .tile-image img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:0!important}
+.project-view.ui-case .detail-cover{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;padding:0!important;background:#151515!important;overflow:hidden!important}
+.project-view.ui-case .detail-cover .detail-original{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.project-view.ui-case .detail-gallery{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 48px!important;background:#151515!important}
+.project-view.ui-case .detail-gallery>img{display:block!important;width:100%!important;max-width:900px!important;height:auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+</style>
+<style>
+.project-view.ui-case.show{display:block!important;background:#151515!important;color:#f3f3f0!important}
+.project-view.ui-case .detail-cover{aspect-ratio:16/9!important;max-width:none!important}
+.project-view.ui-case .detail-content{display:block!important;width:100%!important;max-width:1000px!important;margin:0 auto!important;padding:clamp(26px,4vw,64px) clamp(18px,4vw,60px)!important;background:#151515!important;color:#f3f3f0!important}
+.project-view.ui-case .detail-content h2,.project-view.ui-case .detail-content h3,.project-view.ui-case .detail-content b{color:#f3f3f0!important}
+.project-view.ui-case .detail-content p,.project-view.ui-case .detail-content small{color:#bcbcb8!important}
+.project-view.ui-case .detail-gallery{width:100%!important;grid-column:auto!important}
+</style>
+<style>
+.project-view.ui-case .detail-content .detail-facts,.project-view.ui-case .detail-content .detail-copy{display:none!important}
+.project-view.ui-case .detail-content{padding-top:clamp(22px,3vw,44px)!important;padding-bottom:clamp(22px,3vw,44px)!important}
+.project-view.ui-case .ui-case-notes{max-width:1000px;margin:0 auto;padding:clamp(24px,4vw,60px);color:#f3f3f0}
+.project-view.ui-case .ui-case-notes p,.project-view.ui-case .ui-case-notes small{color:#bcbcb8!important}
+.project-view.ui-case .ui-case-notes b,.project-view.ui-case .ui-case-notes h3{color:#f3f3f0!important}
+</style>
+</body>
 </html>

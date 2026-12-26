@@ -973,19 +973,24 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       detailGallery.replaceChildren(gallery);
     };
     const kmilanShowerSeries=[{"number":1,"parts":["series-1-part-01.jpg","series-1-part-02.jpg","series-1-part-03.jpg","series-1-part-04.jpg","series-1-part-05.jpg","series-1-part-06.jpg"]},{"number":2,"parts":["series-2-part-01.jpg","series-2-part-02.jpg","series-2-part-03.jpg","series-2-part-04.jpg","series-2-part-05.jpg","series-2-part-06.jpg","series-2-part-07.jpg","series-2-part-08.jpg"]},{"number":3,"parts":["series-3-part-01.jpg","series-3-part-02.jpg","series-3-part-03.jpg","series-3-part-04.jpg","series-3-part-05.jpg","series-3-part-06.jpg"]},{"number":4,"parts":["series-4-part-01.jpg","series-4-part-02.jpg","series-4-part-03.jpg","series-4-part-04.jpg","series-4-part-05.jpg","series-4-part-06.jpg","series-4-part-07.jpg"]},{"number":5,"parts":["series-5-part-01.jpg","series-5-part-02.jpg","series-5-part-03.jpg","series-5-part-04.jpg","series-5-part-05.jpg","series-5-part-06.jpg"]}];
-    for(const project of projects['UI / UX']){
-      if(project.cover!=='assets/kmilan-shower-detail-pages/page-01.jpg')continue;
-      const base='assets/kmilan-shower-five-series/';
-      project.showerSeries=kmilanShowerSeries;
-      project.curatedDetail=base+'series-1-cover.jpg';
-      project.curatedCover=project.curatedDetail;
-      project.uiCover=project.curatedDetail;project.uiPortrait=project.curatedDetail;
-      project.lead='Five complete KMILAN shower and faucet product-detail series.';
+    {
+      const list=projects['UI / UX'],index=list.findIndex(p=>p.cover==='assets/kmilan-shower-detail-pages/page-01.jpg');
+      if(index<0)throw Error('Missing shower project');
+      const original=list[index],base='assets/kmilan-shower-five-series/';
+      const individual=kmilanShowerSeries.map(series=>{
+        const scene=base+'series-'+series.number+'-scene.jpg';
+        return {...original,title:'KMILAN<br>SHOWER DETAIL '+String(series.number).padStart(2,'0'),
+          label:'E-COMMERCE DETAIL PAGE / SERIES '+series.number,
+          cover:scene,curatedCover:scene,curatedDetail:scene,uiCover:scene,uiPortrait:scene,
+          showerSeries:series,gallery:series.parts.map(name=>base+name),
+          lead:'KMILAN shower and faucet product detail · Series '+series.number+'.'};
+      });
+      list.splice(index,1,...individual);
     }
-    const mountKmilanShowerSeries=()=>{
+    const mountKmilanShowerSeries=(project)=>{
       const base='assets/kmilan-shower-five-series/';
       detailGallery.replaceChildren();
-      for(const series of kmilanShowerSeries){
+      for(const series of [project.showerSeries]){
         const section=document.createElement('section');section.className='kmilan-series-section';
         const heading=document.createElement('h3');heading.textContent='科玛特 · 系列 '+series.number;section.append(heading);
         for(const [i,name] of series.parts.entries()){
@@ -1052,7 +1057,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       }
       detailGallery.append(originals);
     }else if(isUi&&project.showerSeries){
-      mountKmilanShowerSeries();
+      mountKmilanShowerSeries(project);
     }else if(isUi){
       detailGallery.replaceChildren();
       const originals=[...new Set(pages.filter(x=>typeof x==='string'&&!/\/mockups\//.test(x)))];

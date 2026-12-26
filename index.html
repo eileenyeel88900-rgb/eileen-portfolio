@@ -915,16 +915,46 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       p.approach='The cover and open-spread scenes use the original artwork. The complete catalogue follows in sequence.';
     }
     const meituanScenes=[{"name":"周年庆活动封面","scene":"assets/meituan-store-reference/scene-01.jpg"},{"name":"师资团队头像","scene":"assets/meituan-store-reference/teacher-avatar-1.jpg"},{"name":"团购课程 · 店铺列表","scene":"assets/meituan-store-reference/group-deals.jpg"},{"name":"周年庆活动入口","scene":"assets/meituan-store-reference/scene-09.jpg"},{"name":"双十一活动长图","scene":"assets/meituan-store-reference/scene-10.jpg"}];
+    const pairedFigure=(path,name,kind)=>{
+      const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
+      figure.className='paired-'+kind;img.src=webAsset(path);img.alt=name;img.loading='lazy';img.decoding='async';
+      caption.textContent=name;figure.append(img,caption);return figure;
+    };
+    const pairedSection=(title,scene,originals)=>{
+      const section=document.createElement('section');section.className='paired-section';
+      const h=document.createElement('h3');h.textContent=title;section.append(h);
+      if(scene)section.append(pairedFigure(scene,title+' · 场景示意','scene'));
+      const label=document.createElement('p');label.className='paired-label';label.textContent='平面设计稿';section.append(label);
+      const flats=document.createElement('div');flats.className='paired-flats';
+      for(const [path,name] of originals)flats.append(pairedFigure(path,name,'flat'));
+      section.append(flats);return section;
+    };
     const mountMeituanScenes=()=>{
       art.style.backgroundImage='none';art.replaceChildren();
       const hero=document.createElement('img');hero.className='detail-original';hero.src=webAsset(meituanScenes[0].scene);hero.alt='美宝儿美团店铺封面场景示意';art.append(hero);
-      const section=document.createElement('section');section.className='meituan-scene-list';
-      const heading=document.createElement('h3');heading.textContent='店铺应用场景';section.append(heading);
-      for(const item of meituanScenes){
-        const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
-        img.src=webAsset(item.scene);img.alt=item.name+' 场景示意';img.loading='lazy';img.decoding='async';caption.textContent=item.name;figure.append(img,caption);section.append(figure);
-      }
-      detailGallery.replaceChildren(section);document.querySelectorAll('.ui-case-notes').forEach(n=>n.remove());
+      const base='assets/meibaoer-meituan-store/',groups=[
+        [[base+'campaign-header.jpg','周年庆活动封面']],
+        [[base+'profile-avatar.jpg','师资头像 · 版本一'],[base+'profile-avatar-01.jpg','师资头像 · 版本二']],
+        [[base+'course-intro-01.jpg','亲子早教课 · 线格版'],[base+'course-intro-02.jpg','亲子早教课 · 图形版'],[base+'course-intro-11.jpg','美体悦动课'],[base+'course-intro-15.jpg','专注力思维课'],[base+'course-intro-16.jpg','全日托班课']],
+        [[base+'campaign-entry.jpg','周年庆活动入口']],
+        [[base+'double-eleven.jpg','双十一活动长图']]
+      ];
+      const gallery=document.createElement('div');gallery.className='portfolio-paired-gallery';
+      meituanScenes.forEach((item,i)=>gallery.append(pairedSection(item.name,i?item.scene:null,groups[i])));
+      detailGallery.replaceChildren(gallery);document.querySelectorAll('.ui-case-notes').forEach(n=>n.remove());
+    };
+    const mountMeibaoerCollateral=()=>{
+      const base='assets/meibaoer-promotional-collateral/',gallery=document.createElement('div');
+      gallery.className='portfolio-paired-gallery';
+      const groups=[
+        ['X 展架',null,[['x-stand.jpg','X 展架原稿']]],
+        ['国庆海报系列','national-day-scenes.jpg',[['national-day-poster.jpg','国庆海报'],['national-day-childcare-poster.jpg','国庆托育海报'],['national-day-poster-02.jpg','国庆海报 · 版本二']]],
+        ['毕业荣誉证书','graduation-scene.jpg',[['graduation-certificate.jpg','毕业荣誉证书']]],
+        ['优惠券','coupon-scenes.jpg',[['coupon-01.jpg','优惠券 · 版本一'],['coupon-06.jpg','优惠券 · 版本二']]],
+        ['VIP 积分卡','vip-card-scene.jpg',[['points-card-front.jpg','积分卡正面'],['points-card-rules.jpg','积分卡规则面']]]
+      ];
+      for(const [title,scene,originals] of groups)gallery.append(pairedSection(title,scene?base+scene:null,originals.map(([path,name])=>[base+path,name])));
+      detailGallery.replaceChildren(gallery);
     };
     const showProject=(project)=>{view.classList.toggle('meituan-case',project.cover==='assets/meibaoer-meituan-store/campaign-header.jpg');view.classList.toggle('xstand-scene-case',project.cover==='assets/meibaoer-promotional-collateral/x-stand.jpg');document.querySelector('.ui-case-notes')?.remove();const isMerch=!!project.merchScene,isUi=project.uiCase===true||project.storefrontCase===true,isLogo=project.services.includes('Logo Design'),isPosterProject=!isUi&&/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=project.curatedDetail||project.merchScene||(isUi&&project.uiCover)||(isLogo&&project.logoCover)||project.cover;const restoredCatalogues=new Set(['assets/unbound-pages','assets/simple-pages','assets/inlin-niche-pages','assets/inlin-towel-pages','assets/aozhouxing-intro-pages']);const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+(['assets/kmilan-bathroom-pages','assets/kmilan-outdoor-pages'].includes(project.pageFolder)||(i>0&&restoredCatalogues.has(project.pageFolder))?'.jpg':'.png')):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('catalogue-case',!!project.catalogueSource);view.classList.toggle('merchandise-case',isMerch);view.classList.toggle('ui-case',isUi);view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover','flat-scene-cover','exhibition-scene-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
       if(!isPosterProject&&coverAsset){
@@ -1074,7 +1104,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       if(view.classList.contains('xstand-scene-case')){
         art.style.backgroundImage='none';art.replaceChildren();
         const img=document.createElement('img');img.className='detail-original';
-        img.src=webAsset('assets/meibaoer-promotional-collateral/x-stand-scene.jpg');img.alt='美宝儿 X 展架门店场景示意';art.append(img);
+        img.src=webAsset('assets/meibaoer-promotional-collateral/x-stand-scene.jpg');img.alt='美宝儿 X 展架门店场景示意';art.append(img);mountMeibaoerCollateral();
       }
       manualPanel.hidden=true;manualFrame.src='about:blank';document.body.classList.add('project-open');view.classList.add('show');view.setAttribute('aria-hidden','false');view.scrollTop=0;};
     document.querySelectorAll('.discipline').forEach(item=>item.addEventListener('click',()=>{const categoryName=item.dataset.category||item.querySelector('span').textContent;const index=item.querySelector('small').textContent;const list=projects[categoryName]||fallback(categoryName);const displayList=categoryName==='POSTER DESIGN'?list:categoryName==='LOGO DESIGN'?list.map(project=>({...project,cover:project.logoCover||project.cover})):list;categoryTitle.textContent=categoryName;categoryIndex.textContent=index;categoryIntro.textContent=categoryCopy[categoryName]||'';categoryView.dataset.category=categoryName;projectGrid.innerHTML=displayList.map((project,i)=>'<article class="project-tile '+(project.cover?'has-cover ':'')+(project.cardClass||'')+'" data-index="'+i+'"><div class="tile-image">'+(project.cover?'<img src="'+webAsset(project.curatedCover||(categoryName==='POSTER DESIGN'&&window.posterSpatialMap?.[normalizeWebAsset(project.cover)])||project.uiCover||project.merchScene||project.cover)+'" alt="'+project.client+' poster visual" loading="lazy">':'')+'</div><div class="tile-meta"><b>'+project.title+'</b><small>'+project.year+' / VIEW</small></div></article>').join('');categoryView.classList.add('show');categoryView.setAttribute('aria-hidden','false');arrangeProjectCards();projectGrid.querySelectorAll('.project-tile').forEach(tile=>tile.addEventListener('click',()=>showProject(displayList[Number(tile.dataset.index)])))}));
@@ -1374,6 +1404,21 @@ html body .category-view .project-tile .tile-image img[src*="curated-covers/"]{d
 .project-view.project-detail.xstand-scene-case .detail-cover{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:0!important;background:#171a1b!important;overflow:hidden!important}
 .xstand-scene-case .detail-cover::before,.xstand-scene-case .detail-cover::after{display:none!important}
 .project-view.project-detail.xstand-scene-case .detail-cover img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;border:0!important;border-radius:0!important}
+</style>
+<style>
+.project-view.project-detail.meituan-case .detail-gallery,.project-view.project-detail.xstand-scene-case .detail-gallery{display:block!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;background:#171a1b!important}
+.portfolio-paired-gallery{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,42px);color:#f4f1eb}
+.paired-section{margin:0 0 42px;min-width:0}
+.paired-section h3{font-size:22px;line-height:1.45;margin:0 0 16px;color:#f4f1eb}
+.paired-section figure{margin:0;min-width:0}
+.paired-section img{display:block;width:100%;height:auto;max-height:900px;object-fit:contain;border:0;border-radius:0}
+.paired-section figcaption,.paired-label{color:#e2dfd8;font-size:15px;line-height:1.5}
+.paired-section figcaption{margin:8px 0 0}
+.paired-label{margin:20px 0 12px;font-weight:600}
+.paired-flats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.paired-flats .paired-flat:only-child{grid-column:1/-1}
+.paired-flats .paired-flat:only-child img{max-height:950px}
+@media(max-width:600px){.paired-flats{grid-template-columns:1fr;gap:18px}.paired-section{margin-bottom:32px}}
 </style>
 </body>
 </html>

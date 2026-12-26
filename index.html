@@ -1000,6 +1000,18 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         detailGallery.append(section);
       }
     };
+    {
+      const list=projects['UI / UX'],index=list.findIndex(p=>p.cover==='assets/product-details/6132-kitchen-faucet-detail.jpg');
+      if(index<0)throw Error('Missing STOTA detail project');
+      const original=list[index],base='assets/stota-two-detail-pages/';
+      const records=[{"id":"8117","name":"花洒","parts":["8117-part-01.jpg","8117-part-02.jpg","8117-part-03.jpg","8117-part-04.jpg","8117-part-05.jpg","8117-part-06.jpg"]},{"id":"6132","name":"拉伸菜盆龙头","parts":["6132-part-01.jpg","6132-part-02.jpg","6132-part-03.jpg","6132-part-04.jpg"]}];
+      list.splice(index,1,...records.map(item=>{
+        const scene=base+item.id+'-scene.jpg';
+        return {...original,title:'STOTA<br>'+item.id+' · '+item.name,label:'E-COMMERCE DETAIL PAGE / 2025',
+          cover:scene,curatedCover:scene,curatedDetail:scene,uiCover:scene,uiPortrait:scene,
+          gallery:item.parts.map(name=>base+name),lead:item.id+' '+item.name+'产品详情页。'};
+      }));
+    }
     const showProject=(project)=>{view.classList.toggle('kmilan-five-series',!!project.showerSeries);view.classList.toggle('christmas-scene-case',project.cover==='assets/meibaoer-christmas-anniversary/event-long-poster.jpg');view.classList.toggle('meituan-case',project.cover==='assets/meibaoer-meituan-store/campaign-header.jpg');view.classList.toggle('xstand-scene-case',project.cover==='assets/meibaoer-promotional-collateral/x-stand.jpg');document.querySelector('.ui-case-notes')?.remove();const isMerch=!!project.merchScene,isUi=project.uiCase===true||project.storefrontCase===true,isLogo=project.services.includes('Logo Design'),isPosterProject=!isUi&&/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=project.curatedDetail||project.merchScene||(isUi&&project.uiCover)||(isLogo&&project.logoCover)||project.cover;const restoredCatalogues=new Set(['assets/unbound-pages','assets/simple-pages','assets/inlin-niche-pages','assets/inlin-towel-pages','assets/aozhouxing-intro-pages']);const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+(['assets/kmilan-bathroom-pages','assets/kmilan-outdoor-pages'].includes(project.pageFolder)||(i>0&&restoredCatalogues.has(project.pageFolder))?'.jpg':'.png')):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('catalogue-case',!!project.catalogueSource);view.classList.toggle('merchandise-case',isMerch);view.classList.toggle('ui-case',isUi);view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover','flat-scene-cover','exhibition-scene-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
       if(!isPosterProject&&coverAsset){
         art.style.backgroundImage='none';art.innerHTML='';

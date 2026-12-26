@@ -816,18 +816,18 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
     for(const p of projects['EDITORIAL DESIGN']){
       const book=exactBrochures[p.cover?.split('/').pop()];if(!book)continue;
       p.exactBook=book.key;p.title=book.title;p.catalogueSource=book.name;p.manual=null;
-      p.cover='assets/exact-brochure-scenes/'+book.key+'.jpg';
+      p.cover='assets/exact-brochure-pages/'+book.key+'/page-001.jpg';
       p.gallery=Array.from({length:book.pages},(_,i)=>'assets/exact-brochure-pages/'+book.key+'/page-'+String(i+1).padStart(3,'0')+'.jpg');
       p.label='PRODUCT CATALOGUE · '+book.pages+' PAGES';
       p.lead='A complete presentation of the original catalogue and its design.';
       p.brief='Product catalogue design for '+book.name+'.';
-      p.approach='The original pages are presented in sequence, with a scene illustration of the cover.';
+      p.approach='The original catalogue pages are presented in sequence.';
     }
     const showProject=(project)=>{document.querySelector('.ui-case-notes')?.remove();const isMerch=!!project.merchScene,isUi=project.uiCase===true||project.storefrontCase===true,isLogo=project.services.includes('Logo Design'),isPosterProject=!isUi&&/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=project.curatedDetail||project.merchScene||(isUi&&project.uiCover)||(isLogo&&project.logoCover)||project.cover;const restoredCatalogues=new Set(['assets/unbound-pages','assets/simple-pages','assets/inlin-niche-pages','assets/inlin-towel-pages','assets/aozhouxing-intro-pages']);const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+(['assets/kmilan-bathroom-pages','assets/kmilan-outdoor-pages'].includes(project.pageFolder)||(i>0&&restoredCatalogues.has(project.pageFolder))?'.jpg':'.png')):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('catalogue-case',!!project.catalogueSource);view.classList.toggle('merchandise-case',isMerch);view.classList.toggle('ui-case',isUi);view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
       if(!isPosterProject&&coverAsset){
         art.style.backgroundImage='none';art.innerHTML='';
         const image=document.createElement('img');image.className='detail-original';
-        image.src=coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'?'assets/kmilan-restored/scene-01.jpg':webAsset(coverAsset);image.alt=project.exactBook?project.catalogueSource+' 封面场景示意':project.client+(coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'?' AI 场景复原示意':' 原稿');art.append(image);if(coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'){const badge=document.createElement('span');badge.textContent='AI 场景复原示意';art.append(badge);}
+        image.src=coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'?'assets/kmilan-restored/scene-01.jpg':webAsset(coverAsset);image.alt=project.exactBook?project.catalogueSource+' 原稿封面':project.client+(coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'?' AI 场景复原示意':' 原稿');art.append(image);if(coverAsset==='assets/kmilan-shower-detail-pages/page-01.jpg'){const badge=document.createElement('span');badge.textContent='AI 场景复原示意';art.append(badge);}
       }projectManual.hidden=true;projectManual.textContent='';projectManual.removeAttribute('href');if(isPosterProject){const posterPages=pages.filter(image=>typeof image==='string'&&!image.includes('/mockups/'));mountPosterCase(project,posterPages);}else if(isLogo){
       const allImages=[...new Set([coverAsset,...pages].filter(x=>typeof x==='string'))];
       const applications=allImages.filter(x=>/application|mockup/i.test(x));
@@ -890,7 +890,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         detailGallery.replaceChildren();
         const section=document.createElement('section');section.className='exact-book-viewer';
         const heading=document.createElement('h3');heading.textContent='完整画册原稿';
-        const caption=document.createElement('p');caption.textContent=project.catalogueSource+' · 封面为场景示意';
+        const caption=document.createElement('p');caption.textContent=project.catalogueSource;
         const img=document.createElement('img');img.decoding='async';img.className='exact-book-page';
         const controls=document.createElement('div');controls.className='exact-book-controls';
         const previous=document.createElement('button'),next=document.createElement('button'),count=document.createElement('span');

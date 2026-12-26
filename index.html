@@ -1420,5 +1420,14 @@ html body .category-view .project-tile .tile-image img[src*="curated-covers/"]{d
 .paired-flats .paired-flat:only-child img{max-height:950px}
 @media(max-width:600px){.paired-flats{grid-template-columns:1fr;gap:18px}.paired-section{margin-bottom:32px}}
 </style>
+<style>
+.project-view .portfolio-paired-gallery,.project-view .paired-section,.project-view .paired-flats,.project-view .paired-flat{background:transparent!important;box-shadow:none!important}
+.project-view .paired-section .paired-flat img{
+  display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:950px!important;
+  object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;margin:0 auto!important;padding:0!important
+}
+.project-view .paired-flat figcaption{text-align:center}
+</style>
 </body>
 </html>

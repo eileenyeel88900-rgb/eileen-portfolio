@@ -844,7 +844,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       project.uiCover=name?'assets/ui-device-scenes/'+name+'.jpg':project.cover;
       if(name)project.uiPortrait=project.uiCover;
     });
-    projects['STOREFRONT GRAPHICS'].forEach(project=>{project.storefrontCase=true;project.uiCover='assets/meituan-store-scenes/scene-01.jpg';});
+    projects['STOREFRONT GRAPHICS'].forEach(project=>{project.storefrontCase=true;project.uiCover='assets/meituan-store-reference/scene-01.jpg';});
     projects['其他设计']=[...projects['RETAIL DISPLAY'],...projects['TICKET DESIGN'],...projects['STOREFRONT GRAPHICS']];
     categoryCopy['其他设计']='展陈、门票、线上店铺视觉及其他独立设计项目。';
     projects['PACKAGING'].filter(project=>project.cover==='assets/woworld-camp-merchandise/backpack.png').forEach(project=>{
@@ -914,7 +914,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       p.cover='assets/exact-brochure-scenes/'+key+'/cover.jpg';
       p.approach='The cover and open-spread scenes use the original artwork. The complete catalogue follows in sequence.';
     }
-    const meituanScenes=[{"name":"周年庆活动封面","scene":"assets/meituan-store-scenes/scene-01.jpg"},{"name":"店铺头像 · 蓝色版","scene":"assets/meituan-store-scenes/scene-02.jpg"},{"name":"店铺头像 · 线格版","scene":"assets/meituan-store-scenes/scene-03.jpg"},{"name":"亲子早教课 · 线格版","scene":"assets/meituan-store-scenes/scene-04.jpg"},{"name":"亲子早教课 · 图形版","scene":"assets/meituan-store-scenes/scene-05.jpg"},{"name":"美体悦动课","scene":"assets/meituan-store-scenes/scene-06.jpg"},{"name":"专注力思维课","scene":"assets/meituan-store-scenes/scene-07.jpg"},{"name":"全日托班课","scene":"assets/meituan-store-scenes/scene-08.jpg"},{"name":"周年庆活动入口","scene":"assets/meituan-store-scenes/scene-09.jpg"},{"name":"双十一活动长图","scene":"assets/meituan-store-scenes/scene-10.jpg"}];
+    const meituanScenes=[{"name":"周年庆活动封面","scene":"assets/meituan-store-reference/scene-01.jpg"},{"name":"店铺头像 · 蓝色版","scene":"assets/meituan-store-reference/scene-02.jpg"},{"name":"店铺头像 · 线格版","scene":"assets/meituan-store-reference/scene-03.jpg"},{"name":"亲子早教课 · 线格版","scene":"assets/meituan-store-reference/scene-04.jpg"},{"name":"亲子早教课 · 图形版","scene":"assets/meituan-store-reference/scene-05.jpg"},{"name":"美体悦动课","scene":"assets/meituan-store-reference/scene-06.jpg"},{"name":"专注力思维课","scene":"assets/meituan-store-reference/scene-07.jpg"},{"name":"全日托班课","scene":"assets/meituan-store-reference/scene-08.jpg"},{"name":"周年庆活动入口","scene":"assets/meituan-store-reference/scene-09.jpg"},{"name":"双十一活动长图","scene":"assets/meituan-store-reference/scene-10.jpg"}];
     const mountMeituanScenes=()=>{
       art.style.backgroundImage='none';art.replaceChildren();
       const hero=document.createElement('img');hero.className='detail-original';hero.src=webAsset(meituanScenes[0].scene);hero.alt='美宝儿美团店铺封面场景示意';art.append(hero);

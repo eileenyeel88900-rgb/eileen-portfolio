@@ -750,7 +750,36 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       img.addEventListener('touchend',e=>{if(!start)return;let dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)move(dx<0?1:-1);},{passive:true});
       update();
     };
+    const extraPosterScenes={"assets/web/kmilan-home-factory-poster-web.jpg":"assets/extra-poster-scenes/scene-01.jpg","assets/meibaoer-christmas-anniversary/admissions-consultation-sign.jpg":"assets/extra-poster-scenes/scene-02.jpg","assets/meibaoer-christmas-anniversary/check-in-board.jpg":"assets/extra-poster-scenes/scene-03.jpg","assets/meibaoer-christmas-anniversary/event-backdrop.jpg":"assets/extra-poster-scenes/scene-04.jpg","assets/meibaoer-christmas-anniversary/event-long-poster.jpg":"assets/extra-poster-scenes/scene-05.jpg","assets/meibaoer-christmas-anniversary/game-board-01.jpg":"assets/extra-poster-scenes/scene-06.jpg","assets/meibaoer-christmas-anniversary/game-board-02.jpg":"assets/extra-poster-scenes/scene-07.jpg"};
+    function mountUnifiedPosterScenes(project,pages){
+ const namesByProject={
+  'assets/kmilan-exhibition/art-exhibition-01.jpg':['花园厨房 · 植物人物插画','花园厨房 · 山水纹样','花园厨房 · 户外插画'],
+  'assets/kmilan-lightbox/kmilan-outdoor-lightbox-mockup.png':['UNBOUND · 产品主视觉','UNBOUND · 功能展示'],
+  'assets/web/stota-smart-toilet-lightbox-01-rgb.jpg':['智能马桶 · 集成智慧','一站式卫浴空间'],
+  'assets/stota-clearance-glass/wide-glass-v2.jpg':['样板处理展厅升级 · 横版玻璃贴','样板处理展厅升级 · 竖版玻璃贴']
+ };
+ let pairs=project.flatScenePairs||[];
+ if(project.glassCase)pairs=[project.cover,...pages].filter((v,i,a)=>typeof v==='string'&&a.indexOf(v)===i).map(v=>({flat:v,scene:v}));
+ if(!pairs.length){
+  const sources=[...new Set([project.cover,...pages].filter(v=>typeof v==='string'))];
+  pairs=sources.map(v=>({flat:v,scene:window.posterSpatialMap?.[normalizeWebAsset(v)]||extraPosterScenes[v]})).filter(p=>p.scene);
+ }
+ if(!pairs.length)return false;
+ art.classList.add('flat-scene-cover','exhibition-scene-cover');art.style.backgroundImage='none';art.replaceChildren();
+ const hero=document.createElement('img');hero.className='exhibition-hero-scene';hero.src=webAsset(pairs[0].scene);hero.alt=project.client+' 应用效果示意';art.append(hero);
+ const section=document.createElement('section');section.className='exhibition-scene-list';
+ const names=namesByProject[project.cover];
+ const cleanName=v=>v.replace(/\.[^.]+$/,'').split('/').pop().replace(/(?:[-_ ]?\d+)+$/g,'').replace(/[-_]+/g,' ').trim();
+ pairs.forEach((pair,i)=>{
+  const figure=document.createElement('figure'),caption=document.createElement('figcaption'),img=document.createElement('img');
+  caption.textContent=names?.[i]||cleanName(pair.flat)||project.title.replace(/<br>/g,' ');
+  img.src=webAsset(pair.scene);img.loading='lazy';img.decoding='async';img.alt=caption.textContent+' 应用效果示意';
+  figure.append(caption,img);section.append(figure);
+ });
+ detailGallery.replaceChildren(section);return true;
+}
     const mountPosterCase=(project,pages)=>{
+      if(mountUnifiedPosterScenes(project,pages))return;
       if(project.flatScenePairs){mountFlatSceneCase(project);return;}
       art.classList.add('poster-carousel-cover');
       art.style.backgroundImage='none';

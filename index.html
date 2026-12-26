@@ -714,7 +714,22 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         p.flatScenePairs=[1,2].map(n=>({flat:'assets/web/stota-smart-toilet-lightbox-0'+n+'-rgb.jpg',scene:'assets/mockups/stota-smart-toilet-lightbox-0'+n+'-scene-v3.jpg'}));
       }
     }
+    const mountExhibitionScenes=(project)=>{
+      art.classList.add('flat-scene-cover','exhibition-scene-cover');art.style.backgroundImage='none';art.replaceChildren();
+      const pairs=project.flatScenePairs;
+      const hero=document.createElement('img');hero.className='exhibition-hero-scene';hero.src=webAsset(pairs[0].scene);
+      hero.alt='科米兰花园厨房展览主视觉实景示意';art.append(hero);
+      const section=document.createElement('section');section.className='exhibition-scene-list';
+      const names=['花园厨房 · 植物人物插画','花园厨房 · 山水纹样','花园厨房 · 户外插画'];
+      pairs.forEach((pair,i)=>{
+        const figure=document.createElement('figure'),caption=document.createElement('figcaption'),img=document.createElement('img');
+        caption.textContent=names[i];img.src=webAsset(pair.scene);img.loading='lazy';img.decoding='async';img.alt=names[i]+' 实景示意';
+        figure.append(caption,img);section.append(figure);
+      });
+      detailGallery.replaceChildren(section);
+    };
     const mountFlatSceneCase=(project)=>{
+      if(project.cover==='assets/kmilan-exhibition/art-exhibition-01.jpg'){mountExhibitionScenes(project);return;}
       art.classList.add('flat-scene-cover');art.style.backgroundImage='none';art.replaceChildren();
       const pairs=project.flatScenePairs,viewer=document.createElement('section'),img=document.createElement('img');
       viewer.className='flat-scene-viewer';img.className='flat-scene-art';img.alt=project.client+' 平面设计';
@@ -870,7 +885,7 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
       p.cover='assets/exact-brochure-scenes/'+key+'/cover.jpg';
       p.approach='The cover and open-spread scenes use the original artwork. The complete catalogue follows in sequence.';
     }
-    const showProject=(project)=>{document.querySelector('.ui-case-notes')?.remove();const isMerch=!!project.merchScene,isUi=project.uiCase===true||project.storefrontCase===true,isLogo=project.services.includes('Logo Design'),isPosterProject=!isUi&&/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=project.curatedDetail||project.merchScene||(isUi&&project.uiCover)||(isLogo&&project.logoCover)||project.cover;const restoredCatalogues=new Set(['assets/unbound-pages','assets/simple-pages','assets/inlin-niche-pages','assets/inlin-towel-pages','assets/aozhouxing-intro-pages']);const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+(['assets/kmilan-bathroom-pages','assets/kmilan-outdoor-pages'].includes(project.pageFolder)||(i>0&&restoredCatalogues.has(project.pageFolder))?'.jpg':'.png')):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('catalogue-case',!!project.catalogueSource);view.classList.toggle('merchandise-case',isMerch);view.classList.toggle('ui-case',isUi);view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover','flat-scene-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
+    const showProject=(project)=>{document.querySelector('.ui-case-notes')?.remove();const isMerch=!!project.merchScene,isUi=project.uiCase===true||project.storefrontCase===true,isLogo=project.services.includes('Logo Design'),isPosterProject=!isUi&&/Poster|Lightbox Advertising|Campaign/.test(project.services);const coverAsset=project.curatedDetail||project.merchScene||(isUi&&project.uiCover)||(isLogo&&project.logoCover)||project.cover;const restoredCatalogues=new Set(['assets/unbound-pages','assets/simple-pages','assets/inlin-niche-pages','assets/inlin-towel-pages','assets/aozhouxing-intro-pages']);const pages=project.pageCount?Array.from({length:project.pageCount},(_,i)=>project.pageFolder+'/page-'+String(i+1).padStart(2,'0')+(['assets/kmilan-bathroom-pages','assets/kmilan-outdoor-pages'].includes(project.pageFolder)||(i>0&&restoredCatalogues.has(project.pageFolder))?'.jpg':'.png')):(project.gallery||[]);title.innerHTML=project.title;label.textContent=project.label;detailLead.textContent=project.lead;projectClient.textContent=project.client;projectServices.textContent=project.services;projectYear.textContent=project.year;projectBrief.textContent=project.brief;projectApproach.textContent=project.approach;view.classList.toggle('catalogue-case',!!project.catalogueSource);view.classList.toggle('merchandise-case',isMerch);view.classList.toggle('ui-case',isUi);view.classList.toggle('logo-case',isLogo);view.classList.toggle('poster-case',isPosterProject);view.classList.toggle('exhibition-case',project.caseStyle==='exhibition');art.classList.toggle('has-cover',!!coverAsset);art.classList.toggle('poster-hero',isPosterProject);art.classList.remove('poster-carousel-cover','flat-scene-cover','exhibition-scene-cover');art.innerHTML=isLogo?'':'<span>CASE STUDY / '+project.year+'</span>';art.style.background=coverAsset?'':'linear-gradient(135deg,#621018,#100304)';art.style.backgroundImage=coverAsset?'url("'+webAsset(coverAsset)+'")':'none';if(isLogo&&coverAsset)applyLogoCoverPresentation(art,webAsset(coverAsset));
       if(!isPosterProject&&coverAsset){
         art.style.backgroundImage='none';art.innerHTML='';
         const image=document.createElement('img');image.className='detail-original';
@@ -1287,6 +1302,15 @@ html body .category-view .project-tile .tile-image img[src*="curated-covers/"]{d
 .flat-scene-application h3{color:#f5f1e9!important;font-size:20px;line-height:1.4;margin:0 0 14px}
 .flat-scene-application img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
 @media(max-width:760px){.project-view.project-detail .detail-cover.flat-scene-cover{height:auto!important;min-height:0!important;aspect-ratio:auto!important;border-radius:0!important}}
+</style>
+<style>
+.project-view.project-detail .detail-cover.exhibition-scene-cover{background:#171a1b!important;overflow:hidden;display:flex!important;align-items:center!important;justify-content:center!important}
+.exhibition-scene-cover .exhibition-hero-scene{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+.exhibition-scene-list{display:grid;gap:clamp(24px,4vw,56px);width:100%;color:#f5f1e9;background:#171a1b;padding:clamp(16px,2.5vw,32px)}
+.exhibition-scene-list figure{margin:0;min-width:0}
+.exhibition-scene-list figcaption{color:#f5f1e9;font-size:clamp(16px,2vw,24px);line-height:1.4;margin:0 0 12px}
+.project-view.project-detail .exhibition-scene-list img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:0}
+@media(max-width:760px){.project-view.project-detail .detail-cover.exhibition-scene-cover{height:auto!important;aspect-ratio:auto!important;min-height:0!important}}
 </style>
 </body>
 </html>

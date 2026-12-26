@@ -912,17 +912,30 @@ Array.from({length:47},(_,i)=>{const number=String(i+1).padStart(2,'0');const sc
         const section=document.createElement('section');section.className='exact-book-viewer';
         const heading=document.createElement('h3');heading.textContent='完整画册原稿';
         const caption=document.createElement('p');caption.textContent=project.catalogueSource;
-        const img=document.createElement('img');img.decoding='async';img.className='exact-book-page';
+        const viewport=document.createElement('div');viewport.className='exact-book-viewport';
+        viewport.tabIndex=0;viewport.setAttribute('role','group');viewport.setAttribute('aria-label','画册翻页，使用左右方向键或滑动查看');
+        const img=document.createElement('img');img.decoding='async';img.draggable=false;img.className='exact-book-page';
+        const previous=document.createElement('button'),next=document.createElement('button');
+        previous.type=next.type='button';previous.className='book-arrow book-prev';next.className='book-arrow book-next';
+        previous.textContent='‹';next.textContent='›';previous.setAttribute('aria-label','上一页');next.setAttribute('aria-label','下一页');
         const controls=document.createElement('div');controls.className='exact-book-controls';
-        const previous=document.createElement('button'),next=document.createElement('button'),count=document.createElement('span');
-        previous.type=next.type='button';previous.textContent='上一页';next.textContent='下一页';
-        count.setAttribute('aria-live','polite');let index=0;
-        const update=()=>{img.src=webAsset(pages[index]);img.alt=project.catalogueSource+' 原稿第 '+(index+1)+' 页';count.textContent=(index+1)+' / '+pages.length;previous.disabled=index===0;next.disabled=index===pages.length-1;};
-        previous.onclick=()=>{if(index>0){index--;update();}};
-        next.onclick=()=>{if(index<pages.length-1){index++;update();}};
-        let touchX=null;img.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});
-        img.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(dx>65)previous.click();else if(dx< -65)next.click();},{passive:true});
-        controls.append(previous,count,next);section.append(heading,caption,img,controls);detailGallery.append(section);update();
+        const hint=document.createElement('span');hint.textContent='左右滑动查看';
+        const count=document.createElement('span');count.setAttribute('aria-live','polite');let index=0;
+        const update=()=>{
+          img.src=webAsset(pages[index]);img.alt=project.catalogueSource+' 原稿第 '+(index+1)+' 页';
+          count.textContent=(index+1)+' / '+pages.length;previous.disabled=index===0;next.disabled=index===pages.length-1;
+        };
+        const move=delta=>{const target=Math.max(0,Math.min(pages.length-1,index+delta));if(target!==index){index=target;update();}};
+        previous.onclick=()=>move(-1);next.onclick=()=>move(1);
+        viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});
+        let touch=null;
+        viewport.addEventListener('touchstart',e=>{if(e.touches.length===1)touch=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
+        viewport.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+        viewport.addEventListener('touchend',e=>{
+          if(!touch)return;const dx=e.changedTouches[0].clientX-touch[0],dy=e.changedTouches[0].clientY-touch[1];touch=null;
+          if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)move(dx<0?1:-1);
+        },{passive:true});
+        viewport.append(img,previous,next);controls.append(hint,count);section.append(heading,caption,viewport,controls);detailGallery.append(section);update();
       }else if(project.catalogueSource){
         const note=document.createElement('div');note.className='catalogue-source-note';
         const heading=document.createElement('h3');heading.textContent='关联画册原稿';
@@ -1202,6 +1215,19 @@ html body .category-view .project-tile .tile-image img[src*="curated-covers/"]{d
  .exact-book-scenes{width:100%;min-width:0}
  .exact-book-scenes h3{font-size:20px;margin:12px 0 16px}
  .project-view.catalogue-case .detail-gallery .exact-book-scenes img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0 0 16px!important;border-radius:0!important}
+</style>
+<style>
+ .project-view.catalogue-case .detail-gallery .exact-book-viewer{box-sizing:border-box;width:100%;min-width:0;background:#f1f0ed!important;color:#202322!important;padding:18px!important}
+ .project-view.catalogue-case .exact-book-viewer h3{color:#202322!important;font-size:20px;line-height:1.35;margin:0 0 6px}
+ .project-view.catalogue-case .exact-book-viewer p{color:#484b49!important;font-size:14px;line-height:1.5;margin:0 0 16px}
+ .exact-book-viewport{position:relative;touch-action:pan-y pinch-zoom;outline-offset:3px}
+ .project-view.catalogue-case .exact-book-viewport .exact-book-page{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:0!important;border-radius:0!important}
+ .exact-book-viewport .book-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid #fff8;border-radius:50%;background:#202426df!important;color:#fff!important;font:26px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0 0 3px;z-index:2}
+ .exact-book-viewport .book-prev{left:8px}.exact-book-viewport .book-next{right:8px}
+ .exact-book-viewport .book-arrow:disabled{visibility:hidden}
+ .project-view.catalogue-case .exact-book-controls{display:flex;justify-content:space-between;gap:12px;padding:12px 0 0;color:#343735!important;font-size:13px}
+ .project-view.catalogue-case .exact-book-controls span{color:#343735!important;font-variant-numeric:tabular-nums}
+ @media(max-width:760px){.project-view.catalogue-case .detail-gallery .exact-book-viewer{padding:12px!important}}
 </style>
 </body>
 </html>
